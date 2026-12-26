@@ -325,15 +325,24 @@ const AttendenceHelper = ()=> {
   const [unitProgress, setUnitProgress] = useState({});
   const [adModal, setAdModal] = useState(null);
   const [adAreaHovered, setAdAreaHovered] = useState(false);
-  const [mobileWaitSeconds, setMobileWaitSeconds] = useState(30);
+  const [adWaitPhase, setAdWaitPhase] = useState('waiting');
+  const [adWaitSeconds, setAdWaitSeconds] = useState(20);
   const adContainerRef = useRef(null);
   const adAreaHoveredRef = useRef(false);
   const adInteractionPendingRef = useRef(false);
   const mobileAutoStartedRef = useRef(false);
+  const adWaitPhaseRef = useRef('waiting');
   const recheckTimerRef = useRef(null);
   const countdownRef = useRef(null);
 
   const isMobileViewport = () => window.matchMedia('(max-width: 767px)').matches;
+
+  const startAdCountdown = () => {
+    if (adWaitPhaseRef.current !== 'waiting') return;
+    adWaitPhaseRef.current = 'counting';
+    setAdWaitPhase('counting');
+    setAdWaitSeconds(10);
+  };
 
   const adClickKey = (courseCode, unitIndex) =>
     `attendance-ad-click:${courseCode}:${unitIndex === null ? 'course' : unitIndex + 1}`;
@@ -394,20 +403,22 @@ const AttendenceHelper = ()=> {
     container.appendChild(adScript);
 
     const handleBlur = () => {
-      if (adAreaHoveredRef.current) adInteractionPendingRef.current = true;
+      if (adAreaHoveredRef.current) {
+        adInteractionPendingRef.current = true;
+        startAdCountdown();
+      }
     };
     const handleFocus = () => {
       if (adInteractionPendingRef.current) {
         adInteractionPendingRef.current = false;
-        confirmAdClick();
       }
     };
     const handleVisibility = () => {
-      if (!document.hidden && adInteractionPendingRef.current) {
-        adInteractionPendingRef.current = false;
-        confirmAdClick();
-      } else if (document.hidden && adAreaHoveredRef.current) {
+      if (document.hidden && adAreaHoveredRef.current) {
         adInteractionPendingRef.current = true;
+        startAdCountdown();
+      } else if (!document.hidden && adInteractionPendingRef.current) {
+        adInteractionPendingRef.current = false;
       }
     };
 
@@ -595,7 +606,9 @@ const AttendenceHelper = ()=> {
       unit,
     };
 
-    setMobileWaitSeconds(30);
+    adWaitPhaseRef.current = 'waiting';
+    setAdWaitPhase('waiting');
+    setAdWaitSeconds(20);
     mobileAutoStartedRef.current = false;
     setAdModal({ course, unitIndex, renderPayload, clicked: false });
   };
@@ -696,7 +709,19 @@ const AttendenceHelper = ()=> {
     if (!adModal) return undefined;
 
     const timer = window.setInterval(() => {
-      setMobileWaitSeconds((current) => Math.max(0, current - 1));
+      if (adWaitPhaseRef.current === 'waiting') {
+        setAdWaitSeconds((current) => {
+          if (current <= 1) {
+            adWaitPhaseRef.current = 'counting';
+            setAdWaitPhase('counting');
+            return 10;
+          }
+          return current - 1;
+        });
+        return;
+      }
+
+      setAdWaitSeconds((current) => Math.max(0, current - 1));
     }, 1000);
 
     return () => window.clearInterval(timer);
@@ -705,7 +730,8 @@ const AttendenceHelper = ()=> {
   useEffect(() => {
     if (
       !adModal ||
-      mobileWaitSeconds > 0 ||
+      adWaitPhase !== 'counting' ||
+      adWaitSeconds > 0 ||
       mobileAutoStartedRef.current
     ) return;
 
@@ -720,7 +746,7 @@ const AttendenceHelper = ()=> {
       message: 'Processing...',
     });
     handleCourseContinue(course, unitIndex, renderPayload);
-  }, [adModal, mobileWaitSeconds]);
+  }, [adModal, adWaitPhase, adWaitSeconds]);
 
   return (
 
@@ -748,10 +774,17 @@ const AttendenceHelper = ()=> {
       {adModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
           <div className="w-full max-w-md rounded-2xl border border-zinc-700 bg-zinc-900 p-5 text-center shadow-2xl">
-            <p className="text-lg font-extrabold tracking-wide text-white">
-              {adModal.course.Coursecode}
-              {adModal.unitIndex !== null ? ` • Unit ${adModal.unitIndex + 1}` : ''}
-            </p>
+            <div className="attendance-ad-status-row">
+              <p className="attendance-ad-course">
+                {adModal.course.Coursecode}
+                {adModal.unitIndex !== null ? ` • Unit ${adModal.unitIndex + 1}` : ''}
+              </p>
+              {adWaitPhase === 'counting' && (
+                <div key={adWaitSeconds} className="attendance-ad-counter" aria-label={`${adWaitSeconds} seconds remaining`}>
+                  {adWaitSeconds}
+                </div>
+              )}
+            </div>
             <div
               ref={adContainerRef}
               aria-label="Advertisement"
@@ -765,14 +798,17 @@ const AttendenceHelper = ()=> {
               }}
               className="mx-auto mt-4 flex h-[250px] w-[300px] max-w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-dashed border-zinc-600 bg-white"
             />
-            <div className="attendance-ad-instruction mt-4">
-              Click on the ad and wait 30 seconds.
+            <div className="attendance-ad-instruction mt-4 text-left">
+              <p>Click on the ad to start counter</p>
+              <p>If counter does not start, wait 30 seconds.</p>
             </div>
-            <div className="attendance-ad-loader mt-3" aria-label={`Waiting ${mobileWaitSeconds} seconds`}>
-              <span />
-              <span />
-              <span />
-            </div>
+            {adWaitPhase === 'waiting' && (
+              <div className="attendance-ad-loader mt-3" aria-label="Waiting for ad counter">
+                <span />
+                <span />
+                <span />
+              </div>
+            )}
             <button
               type="button"
               onClick={() => setAdModal(null)}
