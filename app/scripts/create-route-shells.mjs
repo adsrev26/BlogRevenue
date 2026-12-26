@@ -8,7 +8,7 @@ const template = await readFile(join(distDir, 'index.html'), 'utf8')
 const baseUrl = 'https://blogrevenue-1.onrender.com'
 
 const routes = [
-  ['/', 'Learning Resources: MCQs, E-books & Tech Notes', 'Use subject MCQs, browse e-books, open the LMS attendance dashboard, and read practical technology and security articles for focused study and work.'],
+  ['/', 'Free Mock Practice: MCQs, E-books & Attendance for Students', 'Free mock MCQs, e-books and attendance tools for easy study'],
   ['/mcq', 'C++, Networking & Warehousing MCQs', 'Practise C++, networking, and warehousing MCQs, submit answers, and review your score with question-by-question results to guide revision.'],
   ['/mcq/c++', 'C++ MCQs: Practice Concepts and Answers', 'Practise C++ fundamentals, object-oriented programming, inheritance, and core language behavior with scored multiple-choice questions and answer review.'],
   ['/mcq/warehousing', 'Warehousing and Data Mining MCQs', 'Practise warehousing architecture, dimensional modeling, ETL, OLAP, data mining, and evaluation concepts with focused scored quizzes and answer review.'],
