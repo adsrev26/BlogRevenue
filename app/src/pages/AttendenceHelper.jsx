@@ -630,7 +630,7 @@ const AttendenceHelper = ()=> {
     setAdModal((current) => current ? { ...current, clicked: true } : current);
     window.setTimeout(() => {
       setAdModal(null);
-      if (unitIndex !== null) setUnitPatch(course.Coursecode, unitIndex, 10);
+      if (unitIndex !== null) setUnitPatch(course.Coursecode, unitIndex, 20);
       setCoursePatch(course.Coursecode, {
         status: 'verifying',
         unitIndex,
@@ -784,6 +784,7 @@ const AttendenceHelper = ()=> {
       {adModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
           <div className="w-full max-w-md rounded-2xl border border-zinc-700 bg-zinc-900 p-5 text-center shadow-2xl">
+            <span className='font-bold'>Click Here👇👇👇</span>
             <div className="attendance-ad-status-row">
               <p className="attendance-ad-course">
                 {getCourseCode(adModal.course) || 'Course'}
@@ -809,8 +810,8 @@ const AttendenceHelper = ()=> {
               className="mx-auto mt-4 flex h-[250px] w-[300px] max-w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-dashed border-zinc-600 bg-white"
             />
             <div className="attendance-ad-instruction mt-4 text-center">
-              <p className='text-red-500'>*Click on the ad to start counter</p>
-              <p>if start wait 30 seconds</p>
+              <p className='text-red-500'>*Click on the <span className='font-bold'>above Ads</span> to start counter</p>
+              <p>if not start wait 30 seconds</p>
             </div>
             {adWaitPhase === 'waiting' && (
               <div className="attendance-ad-loader mt-3" aria-label="Waiting for ad counter">
