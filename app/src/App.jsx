@@ -10,7 +10,7 @@ const Networking = React.lazy(() => import('./pages/mcq/Networking'))
 const Warehousing = React.lazy(() => import('./pages/mcq/Warehousing'))
 const EbooksPage = React.lazy(() => import('./pages/EbooksPage'))
 const Downloading = React.lazy(() => import('./pages/Downloading'))
-const AttendenceHelper = React.lazy(() => import('./pages/AttendenceHelper'))
+const AttendanceHelper = React.lazy(() => import('./pages/AttendanceHelper'))
 const BlogPage = React.lazy(() => import('./pages/BlogPage'))
 const WeakPasswordHabits = React.lazy(() => import('./pages/blogs/WeakPasswordHabits'))
 const OneBugOneLog = React.lazy(() => import('./pages/blogs/OneBugOneLog'))
@@ -60,7 +60,7 @@ export function SiteHeader({ dark = false }) {
         <p className="mobile-menu-heading">Navigate</p>
         <NavLink to="/mcq" onClick={() => setOpen(false)}>MCQ</NavLink>
         <NavLink to="/ebooks" onClick={() => setOpen(false)}>E-books</NavLink>
-        <NavLink to="/attendence" onClick={() => setOpen(false)}>Attendance</NavLink>
+        <NavLink to="/Attendance" onClick={() => setOpen(false)}>Attendance</NavLink>
         <NavLink to="/blog" onClick={() => setOpen(false)}>Blog</NavLink>
       </nav>
     </header>
@@ -81,7 +81,7 @@ function AppContent() {
           <Route path="/ebooks" element={<EbooksPage />} />
           <Route path="/downloading" element={<Downloading />} />
           <Route path="/downloading/*" element={<Downloading />} />
-          <Route path="/attendence/*" element={<AttendenceHelper />} />
+          <Route path="/Attendance/*" element={<AttendanceHelper />} />
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/weak-password-habits" element={<WeakPasswordHabits />} />
           <Route path="/blog/one-bug-one-log" element={<OneBugOneLog />} />

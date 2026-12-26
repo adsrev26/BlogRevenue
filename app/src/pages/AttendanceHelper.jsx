@@ -244,7 +244,7 @@ function CourseUnitsPage({ courses, unitProgress, courseState, onStartUnitAuto, 
   const course = courses.find((item) => item.Coursecode === decodeURIComponent(courseCode || ''));
 
   if (!course) {
-    return <Navigate to="/attendence/courses" replace />;
+    return <Navigate to="/Attendance/courses" replace />;
   }
 
   return (
@@ -318,7 +318,7 @@ function CourseUnitsPage({ courses, unitProgress, courseState, onStartUnitAuto, 
   );
 }
 
-const AttendenceHelper = ()=> {
+const AttendanceHelper = ()=> {
   const navigate = useNavigate();
   const restoredSession = useMemo(readAttendanceSession, []);
   const [platform, setPlatform] = useState(restoredSession.platform);
@@ -515,7 +515,7 @@ const AttendenceHelper = ()=> {
     sessionStorage.removeItem(ATTENDANCE_STORAGE_KEY);
     setPassword('');
     setLastSyncedAt(null);
-    navigate('/attendence');
+    navigate('/Attendance');
   };
 
   const scheduleRecheckIn10s = () => {
@@ -552,7 +552,7 @@ const AttendenceHelper = ()=> {
       return;
     }
     const ok = await fetchCourses({ userId, password, platform });
-    if (ok) navigate('/attendence/courses');
+    if (ok) navigate('/Attendance/courses');
   };
 
   const overallProgress = useMemo(() => {
@@ -582,7 +582,7 @@ const AttendenceHelper = ()=> {
   const startCourseAuto = (course, unitIndex = null) => {
     if (!password) {
       setPopup('For security, re-enter your password before starting course automation.');
-      navigate('/attendence');
+      navigate('/Attendance');
       return;
     }
     const semester = Number(course.Semester ?? course.semester ?? 1) || 1;
@@ -817,11 +817,11 @@ const AttendenceHelper = ()=> {
                 overallProgress={overallProgress}
                 refreshCountdown={refreshCountdown}
                 lastSyncedAt={lastSyncedAt}
-                onContinue={(course) => navigate(`/attendence/courses/${encodeURIComponent(course.Coursecode)}`)}
+                onContinue={(course) => navigate(`/Attendance/courses/${encodeURIComponent(course.Coursecode)}`)}
                 onChangeAccount={handleLogout}
               />
             ) : (
-              <Navigate to="/attendence" replace />
+              <Navigate to="/Attendance" replace />
             )
           }
         />
@@ -834,15 +834,15 @@ const AttendenceHelper = ()=> {
               unitProgress={unitProgress}
               courseState={courseState}
               onStartUnitAuto={startCourseAuto}
-              onBack={() => navigate('/attendence/courses')}
+              onBack={() => navigate('/Attendance/courses')}
             />
           }
         />
-        <Route path="*" element={<Navigate to="/attendence" replace />} />
+        <Route path="*" element={<Navigate to="/Attendance" replace />} />
       </Routes>
     </Shell>
   );
 }
 
 
-export default AttendenceHelper
+export default AttendanceHelper

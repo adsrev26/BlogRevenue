@@ -31,11 +31,11 @@ services:
         source: /downloading/*
         destination: /downloading/index.html
       - type: rewrite
-        source: /attendence
-        destination: /attendence/index.html
+        source: /Attendance
+        destination: /Attendance/index.html
       - type: rewrite
-        source: /attendence/*
-        destination: /attendence/index.html
+        source: /Attendance/*
+        destination: /Attendance/index.html
       - type: rewrite
         source: /blog/weak-password-habits
         destination: /blog/weak-password-habits/index.html
