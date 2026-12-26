@@ -613,6 +613,9 @@
       border-color: color-mix(in oklab, var(--color-white) 35%, transparent);
     }
   }
+  .border-zinc-300 {
+    border-color: var(--color-zinc-300);
+  }
   .border-zinc-600 {
     border-color: var(--color-zinc-600);
   }
@@ -2580,7 +2583,7 @@ a {
 }
 .attendance-ad-course {
   margin: 0;
-  color: #ffffff !important;
+  color: #172033 !important;
   font-size: 18px;
   font-weight: 800;
   letter-spacing: 0.01em;
@@ -2680,22 +2683,27 @@ a {
 .downloading-mobile-ad-footer {
   display: none;
 }
+@media (min-width: 768px) {
+  .app-shell {
+    padding-right: 324px;
+  }
+}
 @media (max-width: 767px) {
+  .app-shell {
+    padding-right: 0;
+  }
   .site-ad-header {
     position: relative;
     top: auto;
     right: auto;
     left: auto;
     width: 300px;
-    height: auto;
+    height: 250px;
     margin: 0 auto;
     transform: none;
     background: transparent;
   }
   .site-ad-content {
-    height: auto;
-  }
-  .site-ad-header.ad-loaded, .site-ad-header.ad-loaded .site-ad-content {
     height: 250px;
   }
   .native-mobile-banner {

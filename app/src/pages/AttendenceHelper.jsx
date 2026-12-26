@@ -334,7 +334,6 @@ const AttendenceHelper = ()=> {
   const [popup, setPopup] = useState(null);
   const [unitProgress, setUnitProgress] = useState({});
   const [adModal, setAdModal] = useState(null);
-  const [adAreaHovered, setAdAreaHovered] = useState(false);
   const [adWaitPhase, setAdWaitPhase] = useState('waiting');
   const [adWaitSeconds, setAdWaitSeconds] = useState(20);
   const adContainerRef = useRef(null);
@@ -345,8 +344,6 @@ const AttendenceHelper = ()=> {
   const recheckTimerRef = useRef(null);
   const countdownRef = useRef(null);
 
-  const isMobileViewport = () => window.matchMedia('(max-width: 767px)').matches;
-
   const startAdCountdown = () => {
     if (adWaitPhaseRef.current !== 'waiting') return;
     adWaitPhaseRef.current = 'counting';
@@ -356,24 +353,6 @@ const AttendenceHelper = ()=> {
 
   const adClickKey = (courseCode, unitIndex) =>
     `attendance-ad-click:${courseCode}:${unitIndex === null ? 'course' : unitIndex + 1}`;
-
-  const getAdClick = (courseCode, unitIndex) => {
-    try {
-      const stored = JSON.parse(localStorage.getItem(adClickKey(courseCode, unitIndex)) || '{}');
-      return stored.clicked === true;
-    } catch {
-      return false;
-    }
-  };
-
-  const saveAdClick = (courseCode, unitIndex) => {
-    localStorage.setItem(adClickKey(courseCode, unitIndex), JSON.stringify({
-      clicked: true,
-      courseCode,
-      unit: unitIndex === null ? null : unitIndex + 1,
-      clickedAt: new Date().toISOString(),
-    }));
-  };
 
   const removeAdClick = (courseCode, unitIndex) => {
     localStorage.removeItem(adClickKey(courseCode, unitIndex));
@@ -386,31 +365,11 @@ const AttendenceHelper = ()=> {
 
     adAreaHoveredRef.current = false;
     adInteractionPendingRef.current = false;
-    setAdAreaHovered(false);
     container.replaceChildren();
-    window.atOptions = {
-      key: '81e27406fc344b1c99568808a4caf206',
-      format: 'iframe',
-      height: 250,
-      width: 300,
-      params: {},
-    };
-
-    const optionsScript = document.createElement('script');
-    optionsScript.textContent = `
-      atOptions = {
-        'key': '81e27406fc344b1c99568808a4caf206',
-        'format': 'iframe',
-        'height': 250,
-        'width': 300,
-        'params': {}
-      };
-    `;
-    container.appendChild(optionsScript);
-    const adScript = document.createElement('script');
-    adScript.setAttribute('data-cfasync', 'false');
-    adScript.src = 'https://bauval.org/22/81e27406fc344b1c99568808a4caf206';
-    container.appendChild(adScript);
+    const socialBarScript = document.createElement('script');
+    socialBarScript.setAttribute('data-cfasync', 'false');
+    socialBarScript.src = 'https://bauval.org/14/21c97db398eb9661f88780e0be453771';
+    container.appendChild(socialBarScript);
 
     const handleBlur = () => {
       if (adAreaHoveredRef.current) {
@@ -623,24 +582,6 @@ const AttendenceHelper = ()=> {
     setAdModal({ course, unitIndex, renderPayload, clicked: false });
   };
 
-  const confirmAdClick = () => {
-    if (!adModal || adModal.clicked) return;
-    const { course, unitIndex, renderPayload } = adModal;
-    saveAdClick(course.Coursecode, unitIndex);
-    setAdModal((current) => current ? { ...current, clicked: true } : current);
-    window.setTimeout(() => {
-      setAdModal(null);
-      if (unitIndex !== null) setUnitPatch(course.Coursecode, unitIndex, 20);
-      setCoursePatch(course.Coursecode, {
-        status: 'verifying',
-        unitIndex,
-        progress: 40,
-        message: 'Processing...',
-      });
-      handleCourseContinue(course, unitIndex, renderPayload);
-    }, 350);
-  };
-
   const handleCourseContinue = async (course, unitIndex, renderPayload) => {
     if (!course) return;
     const code = course.Coursecode;
@@ -783,7 +724,7 @@ const AttendenceHelper = ()=> {
 
       {adModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
-          <div className="w-full max-w-md rounded-2xl border border-zinc-700 bg-zinc-900 p-5 text-center shadow-2xl">
+          <div className="w-full max-w-md rounded-2xl border border-zinc-300 bg-white p-5 text-center shadow-2xl">
             <span className='font-bold'>Click Here👇👇👇</span>
             <div className="attendance-ad-status-row">
               <p className="attendance-ad-course">
@@ -801,11 +742,9 @@ const AttendenceHelper = ()=> {
               aria-label="Advertisement"
               onMouseEnter={() => {
                 adAreaHoveredRef.current = false;
-                setAdAreaHovered(false);
               }}
               onMouseLeave={() => {
                 adAreaHoveredRef.current = true;
-                setAdAreaHovered(true);
               }}
               className="mx-auto mt-4 flex h-[250px] w-[300px] max-w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-dashed border-zinc-600 bg-white"
             />
