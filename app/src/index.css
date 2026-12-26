@@ -630,6 +630,29 @@ a { color: inherit; }
   padding: 8px 0;
 }
 
+.attendance-processing-stripe {
+  border: 0;
+  background-color: #4f46e5;
+  background-image: linear-gradient(
+    45deg,
+    rgba(255, 255, 255, 0.22) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255, 255, 255, 0.22) 50%,
+    rgba(255, 255, 255, 0.22) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 28px 28px;
+  animation: attendance-processing-stripes 0.8s linear infinite;
+  opacity: 0.9;
+}
+
+@keyframes attendance-processing-stripes {
+  from { background-position: 0 0; }
+  to { background-position: 28px 0; }
+}
+
 .native-mobile-banner {
   display: none;
 }

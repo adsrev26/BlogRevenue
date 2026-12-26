@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Navigate, Route, Routes, useNavigate, useParams } from 'react-router-dom';
+import { SiteHeader } from '../App'
 
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000';
@@ -38,7 +39,10 @@ function HomePage({
   onContinue,
 }) {
   return (
+<>
+    <SiteHeader dark />
     <div className="relative my-auto w-full max-w-lg overflow-hidden rounded-2xl border border-zinc-800 bg-zinc-900 p-8 shadow-xl">
+      
       {loading && (
         <div
           className="absolute inset-0 z-10 flex items-center justify-center bg-zinc-950/90 backdrop-blur-sm"
@@ -111,6 +115,7 @@ function HomePage({
         </button>
       </form>
     </div>
+    </>
   );
 }
 
@@ -224,7 +229,7 @@ function CoursesPage({
   );
 }
 
-function CourseUnitsPage({ courses, unitProgress, onStartUnitAuto, onBack }) {
+function CourseUnitsPage({ courses, unitProgress, courseState, onStartUnitAuto, onBack }) {
   const { courseCode } = useParams();
   const course = courses.find((item) => item.Coursecode === decodeURIComponent(courseCode || ''));
 
@@ -264,6 +269,8 @@ function CourseUnitsPage({ courses, unitProgress, onStartUnitAuto, onBack }) {
         {Array.from({ length: 14 }, (_, index) => {
           const progress = unitProgress[course.Coursecode]?.[index] || 0;
           const completed = progress === 100;
+          const courseStatus = courseState[course.Coursecode] || {};
+          const processing = courseStatus.status === 'verifying' && courseStatus.unitIndex === index;
           return (
             <section key={index} className="rounded-xl border border-zinc-800 bg-zinc-900 p-5">
               <div className="flex items-start justify-between gap-3">
@@ -284,10 +291,14 @@ function CourseUnitsPage({ courses, unitProgress, onStartUnitAuto, onBack }) {
               <button
                 type="button"
                 onClick={() => onStartUnitAuto(course, index)}
-                disabled={progress > 0 && progress < 100}
-                className="mt-4 w-full rounded-lg bg-indigo-500 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-400 disabled:cursor-not-allowed disabled:bg-zinc-700"
+                disabled={processing || (progress > 0 && progress < 100)}
+                className={`mt-4 w-full rounded-lg px-4 py-2 text-sm font-semibold text-white ${
+                  processing
+                    ? 'attendance-processing-stripe cursor-wait'
+                    : 'bg-indigo-500 hover:bg-indigo-400 disabled:cursor-not-allowed disabled:bg-zinc-700'
+                }`}
               >
-                {completed ? 'Completed' : progress > 0 ? 'Running...' : 'Auto Complete'}
+                {completed ? 'Completed' : processing ? 'Processing...' : progress > 0 ? 'Running...' : 'Auto Complete'}
               </button>
             </section>
           );
@@ -312,8 +323,104 @@ const AttendenceHelper = ()=> {
   const [lastSyncedAt, setLastSyncedAt] = useState(null);
   const [popup, setPopup] = useState(null);
   const [unitProgress, setUnitProgress] = useState({});
+  const [adModal, setAdModal] = useState(null);
+  const [adAreaHovered, setAdAreaHovered] = useState(false);
+  const [mobileWaitSeconds, setMobileWaitSeconds] = useState(30);
+  const adContainerRef = useRef(null);
+  const adAreaHoveredRef = useRef(false);
+  const adInteractionPendingRef = useRef(false);
+  const mobileAutoStartedRef = useRef(false);
   const recheckTimerRef = useRef(null);
   const countdownRef = useRef(null);
+
+  const isMobileViewport = () => window.matchMedia('(max-width: 767px)').matches;
+
+  const adClickKey = (courseCode, unitIndex) =>
+    `attendance-ad-click:${courseCode}:${unitIndex === null ? 'course' : unitIndex + 1}`;
+
+  const getAdClick = (courseCode, unitIndex) => {
+    try {
+      const stored = JSON.parse(localStorage.getItem(adClickKey(courseCode, unitIndex)) || '{}');
+      return stored.clicked === true;
+    } catch {
+      return false;
+    }
+  };
+
+  const saveAdClick = (courseCode, unitIndex) => {
+    localStorage.setItem(adClickKey(courseCode, unitIndex), JSON.stringify({
+      clicked: true,
+      courseCode,
+      unit: unitIndex === null ? null : unitIndex + 1,
+      clickedAt: new Date().toISOString(),
+    }));
+  };
+
+  const removeAdClick = (courseCode, unitIndex) => {
+    localStorage.removeItem(adClickKey(courseCode, unitIndex));
+  };
+
+  useEffect(() => {
+    if (!adModal) return undefined;
+    const container = adContainerRef.current;
+    if (!container) return undefined;
+
+    adAreaHoveredRef.current = false;
+    adInteractionPendingRef.current = false;
+    setAdAreaHovered(false);
+    container.replaceChildren();
+    window.atOptions = {
+      key: '81e27406fc344b1c99568808a4caf206',
+      format: 'iframe',
+      height: 250,
+      width: 300,
+      params: {},
+    };
+
+    const optionsScript = document.createElement('script');
+    optionsScript.textContent = `
+      atOptions = {
+        'key': '81e27406fc344b1c99568808a4caf206',
+        'format': 'iframe',
+        'height': 250,
+        'width': 300,
+        'params': {}
+      };
+    `;
+    container.appendChild(optionsScript);
+    const adScript = document.createElement('script');
+    adScript.setAttribute('data-cfasync', 'false');
+    adScript.src = 'https://bauval.org/22/81e27406fc344b1c99568808a4caf206';
+    container.appendChild(adScript);
+
+    const handleBlur = () => {
+      if (adAreaHoveredRef.current) adInteractionPendingRef.current = true;
+    };
+    const handleFocus = () => {
+      if (adInteractionPendingRef.current) {
+        adInteractionPendingRef.current = false;
+        confirmAdClick();
+      }
+    };
+    const handleVisibility = () => {
+      if (!document.hidden && adInteractionPendingRef.current) {
+        adInteractionPendingRef.current = false;
+        confirmAdClick();
+      } else if (document.hidden && adAreaHoveredRef.current) {
+        adInteractionPendingRef.current = true;
+      }
+    };
+
+    window.addEventListener('blur', handleBlur);
+    window.addEventListener('focus', handleFocus);
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => {
+      container.replaceChildren();
+      window.removeEventListener('blur', handleBlur);
+      window.removeEventListener('focus', handleFocus);
+      document.removeEventListener('visibilitychange', handleVisibility);
+    };
+  }, [adModal?.course?.Coursecode, adModal?.unitIndex]);
 
   useEffect(() => {
     document.title = 'LMS Attendance Dashboard'
@@ -487,13 +594,40 @@ const AttendenceHelper = ()=> {
       course_code: course.Coursecode || '',
       unit,
     };
-    if (unitIndex !== null) setUnitPatch(course.Coursecode, unitIndex, 10);
-    setCoursePatch(course.Coursecode, {
-      status: 'verifying',
-      progress: 40,
-      message: 'Rendering video...',
-    });
-    handleCourseContinue(course, unitIndex, renderPayload);
+
+    if (!isMobileViewport() && getAdClick(course.Coursecode, unitIndex)) {
+      setUnitPatch(course.Coursecode, unitIndex, 10);
+      setCoursePatch(course.Coursecode, {
+        status: 'verifying',
+        unitIndex,
+        progress: 40,
+        message: 'Processing...',
+      });
+      handleCourseContinue(course, unitIndex, renderPayload);
+      return;
+    }
+
+    setMobileWaitSeconds(30);
+    mobileAutoStartedRef.current = false;
+    setAdModal({ course, unitIndex, renderPayload, clicked: false });
+  };
+
+  const confirmAdClick = () => {
+    if (!adModal || adModal.clicked) return;
+    const { course, unitIndex, renderPayload } = adModal;
+    saveAdClick(course.Coursecode, unitIndex);
+    setAdModal((current) => current ? { ...current, clicked: true } : current);
+    window.setTimeout(() => {
+      setAdModal(null);
+      if (unitIndex !== null) setUnitPatch(course.Coursecode, unitIndex, 10);
+      setCoursePatch(course.Coursecode, {
+        status: 'verifying',
+        unitIndex,
+        progress: 40,
+        message: 'Processing...',
+      });
+      handleCourseContinue(course, unitIndex, renderPayload);
+    }, 350);
   };
 
   const handleCourseContinue = async (course, unitIndex, renderPayload) => {
@@ -564,10 +698,42 @@ const AttendenceHelper = ()=> {
       progress: 100,
       message: 'Completed — re-checking bar in 10s...',
     });
+    removeAdClick(code, unitIndex);
     if (unitIndex !== null) setUnitPatch(code, unitIndex, 100);
     setPopup(`Successfully completed ${code} • ${course.CourseName}`);
     scheduleRecheckIn10s();
   };
+
+  useEffect(() => {
+    if (!adModal || !isMobileViewport()) return undefined;
+
+    const timer = window.setInterval(() => {
+      setMobileWaitSeconds((current) => Math.max(0, current - 1));
+    }, 1000);
+
+    return () => window.clearInterval(timer);
+  }, [adModal]);
+
+  useEffect(() => {
+    if (
+      !adModal ||
+      !isMobileViewport() ||
+      mobileWaitSeconds > 0 ||
+      mobileAutoStartedRef.current
+    ) return;
+
+    mobileAutoStartedRef.current = true;
+    const { course, unitIndex, renderPayload } = adModal;
+    setAdModal(null);
+    if (unitIndex !== null) setUnitPatch(course.Coursecode, unitIndex, 10);
+    setCoursePatch(course.Coursecode, {
+      status: 'verifying',
+      unitIndex,
+      progress: 40,
+      message: 'Processing...',
+    });
+    handleCourseContinue(course, unitIndex, renderPayload);
+  }, [adModal, mobileWaitSeconds]);
 
   return (
 
@@ -587,6 +753,65 @@ const AttendenceHelper = ()=> {
               className="mt-5 w-full rounded-lg bg-emerald-500 px-4 py-2.5 text-sm font-semibold text-zinc-950 hover:bg-emerald-400"
             >
               OK
+            </button>
+          </div>
+        </div>
+      )}
+
+      {adModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
+          <div className="w-full max-w-md rounded-2xl border border-zinc-700 bg-zinc-900 p-5 text-center shadow-2xl">
+            <h2 className="text-lg font-bold text-white">Complete the ad check</h2>
+            <p className="mt-1 text-sm text-zinc-400">
+              {adModal.course.Coursecode}
+              {adModal.unitIndex !== null ? ` • Unit ${adModal.unitIndex + 1}` : ''}
+            </p>
+            <div
+              ref={adContainerRef}
+              aria-label="Advertisement"
+              onMouseEnter={() => {
+                adAreaHoveredRef.current = false;
+                setAdAreaHovered(false);
+              }}
+              onMouseLeave={() => {
+                adAreaHoveredRef.current = true;
+                setAdAreaHovered(true);
+              }}
+              className="mx-auto mt-4 flex h-[250px] w-[300px] max-w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-dashed border-zinc-600 bg-white"
+            />
+            {isMobileViewport() ? (
+              <>
+                <p className="mt-4 text-base font-semibold text-zinc-100">
+                  Click on the ad and wait 30 seconds.
+                </p>
+                <p className="mt-2 text-sm font-bold text-indigo-300">
+                  Continuing in {mobileWaitSeconds}s
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="mt-4 text-sm font-medium text-zinc-300">
+                  Click on the ad and come back.
+                </p>
+                <p className="mt-1 text-sm font-bold text-indigo-400">
+                  {adModal.clicked ? '1/1' : '0/1'} clicked
+                </p>
+                <button
+                  type="button"
+                  disabled={!adAreaHovered || adModal.clicked}
+                  onClick={confirmAdClick}
+                  className="mt-3 w-full rounded-lg bg-indigo-500 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-400 disabled:cursor-not-allowed disabled:bg-zinc-700"
+                >
+                  I clicked and returned
+                </button>
+              </>
+            )}
+            <button
+              type="button"
+              onClick={() => setAdModal(null)}
+              className="mt-4 rounded-lg border border-zinc-700 px-4 py-2 text-sm font-semibold text-zinc-300 hover:bg-zinc-800"
+            >
+              Cancel
             </button>
           </div>
         </div>
@@ -636,6 +861,7 @@ const AttendenceHelper = ()=> {
             <CourseUnitsPage
               courses={courses}
               unitProgress={unitProgress}
+              courseState={courseState}
               onStartUnitAuto={startCourseAuto}
               onBack={() => navigate('/attendence/courses')}
             />

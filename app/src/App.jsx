@@ -33,7 +33,7 @@ export function SiteHeader({ dark = false }) {
   }, [])
 
   return (
-    <header className={`site-header ${dark ? 'dark' : ''}` }>
+    <header className={`mb-10 site-header ${dark ? 'dark' : ''}` }>
       <NavLink className="brand" to="/" aria-label="Hustle learning platform home">
         <img src="https://cdn3d.iconscout.com/3d/premium/thumb/ai-brain-3d-icon-png-download-7232810.png?f=webp" alt="" style={{height:'45px'}}/>
       </NavLink>
