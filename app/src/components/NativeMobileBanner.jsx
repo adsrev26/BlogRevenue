@@ -10,6 +10,9 @@ export default function NativeMobileBanner({ className = '' }) {
     const mount = mountRef.current
     if (!mount) return undefined
 
+    if (mount.dataset.nativeLoaded === 'true') return undefined
+    mount.dataset.nativeLoaded = 'true'
+
     const script = document.createElement('script')
     script.async = true
     script.setAttribute('fetchpriority', 'high')
@@ -23,6 +26,7 @@ export default function NativeMobileBanner({ className = '' }) {
     return () => {
       script.remove()
       container.remove()
+      mount.dataset.nativeLoaded = 'false'
     }
   }, [])
 

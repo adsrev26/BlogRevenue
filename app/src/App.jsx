@@ -71,7 +71,6 @@ function AppContent() {
   return (
     <div className="app-shell">
       <AdsComponent placement="header" />
-      <NativeMobileBanner />
       <React.Suspense fallback={null}>
         <Routes>
           <Route path="/" element={<HomePage />} />
@@ -95,6 +94,7 @@ function AppContent() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </React.Suspense>
+      <NativeMobileBanner />
     </div>
   )
 }
