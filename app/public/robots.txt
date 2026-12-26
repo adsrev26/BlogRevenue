@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://upwardskills.me/sitemap.xml
+Sitemap: https://blogrevenue-1.onrender.com/sitemap.xml

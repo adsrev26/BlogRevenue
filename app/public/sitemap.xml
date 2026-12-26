@@ -1,51 +1,78 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://upwardskills.me/</loc>
+    <loc>https://blogrevenue-1.onrender.com/</loc>
   </url>
   <url>
-    <loc>https://upwardskills.me/mcq</loc>
+    <loc>https://blogrevenue-1.onrender.com/mcq</loc>
   </url>
   <url>
-    <loc>https://upwardskills.me/mcq/c++</loc>
+    <loc>https://blogrevenue-1.onrender.com/mcq/c++</loc>
   </url>
   <url>
-    <loc>https://upwardskills.me/mcq/warehousing</loc>
+    <loc>https://blogrevenue-1.onrender.com/mcq/warehousing</loc>
   </url>
   <url>
-    <loc>https://upwardskills.me/mcq/networking</loc>
+    <loc>https://blogrevenue-1.onrender.com/mcq/networking</loc>
   </url>
   <url>
-    <loc>https://upwardskills.me/ebooks</loc>
+    <loc>https://blogrevenue-1.onrender.com/ebooks</loc>
   </url>
   <url>
-    <loc>https://upwardskills.me/attendence</loc>
+    <loc>https://blogrevenue-1.onrender.com/downloading?book=Modern%20C%2B%2B%20Field%20Guide</loc>
   </url>
   <url>
-    <loc>https://upwardskills.me/blog</loc>
+    <loc>https://blogrevenue-1.onrender.com/downloading?book=Learn%20Python%20for%20Machine%20learning</loc>
   </url>
   <url>
-    <loc>https://upwardskills.me/blog/weak-password-habits</loc>
+    <loc>https://blogrevenue-1.onrender.com/downloading?book=Data%20Warehousing%20%26%20Mining</loc>
   </url>
   <url>
-    <loc>https://upwardskills.me/blog/one-bug-one-log</loc>
+    <loc>https://blogrevenue-1.onrender.com/downloading?book=Eloquent%20JavaScript</loc>
   </url>
   <url>
-    <loc>https://upwardskills.me/blog/zero-trust-policy</loc>
+    <loc>https://blogrevenue-1.onrender.com/downloading?book=Dive%20into%20Deep%20Learning</loc>
   </url>
   <url>
-    <loc>https://upwardskills.me/blog/good-documentation</loc>
+    <loc>https://blogrevenue-1.onrender.com/downloading?book=Structure%20and%20Interpretation%20of%20Computer%20Programs</loc>
   </url>
   <url>
-    <loc>https://upwardskills.me/blog/ai-coding-assistants</loc>
+    <loc>https://blogrevenue-1.onrender.com/downloading?book=Operating%20Systems%3A%20Three%20Easy%20Pieces</loc>
   </url>
   <url>
-    <loc>https://upwardskills.me/blog/platform-engineering</loc>
+    <loc>https://blogrevenue-1.onrender.com/downloading?book=Open%20Data%20Structures</loc>
   </url>
   <url>
-    <loc>https://upwardskills.me/blog/passkeys-after-password</loc>
+    <loc>https://blogrevenue-1.onrender.com/downloading?book=Crypto%20101</loc>
   </url>
   <url>
-    <loc>https://upwardskills.me/blog/api-outage</loc>
+    <loc>https://blogrevenue-1.onrender.com/attendence</loc>
+  </url>
+  <url>
+    <loc>https://blogrevenue-1.onrender.com/blog</loc>
+  </url>
+  <url>
+    <loc>https://blogrevenue-1.onrender.com/blog/weak-password-habits</loc>
+  </url>
+  <url>
+    <loc>https://blogrevenue-1.onrender.com/blog/one-bug-one-log</loc>
+  </url>
+  <url>
+    <loc>https://blogrevenue-1.onrender.com/blog/zero-trust-policy</loc>
+  </url>
+  <url>
+    <loc>https://blogrevenue-1.onrender.com/blog/good-documentation</loc>
+  </url>
+  <url>
+    <loc>https://blogrevenue-1.onrender.com/blog/ai-coding-assistants</loc>
+  </url>
+  <url>
+    <loc>https://blogrevenue-1.onrender.com/blog/platform-engineering</loc>
+  </url>
+  <url>
+    <loc>https://blogrevenue-1.onrender.com/blog/passkeys-after-password</loc>
+  </url>
+  <url>
+    <loc>https://blogrevenue-1.onrender.com/blog/api-outage</loc>
   </url>
 </urlset>
