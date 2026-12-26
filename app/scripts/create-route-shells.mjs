@@ -15,7 +15,7 @@ const routes = [
   ['/mcq/networking', 'Networking MCQs: Protocols and Layers', 'Practise networking MCQs covering the OSI model, protocols, addressing, routing, devices, and common security concepts in structured quiz sections.'],
   ['/ebooks', 'Programming and Technology E-books', 'Browse programming, data, AI, operating systems, and cybersecurity e-books, then open the download page for details and the available resource.'],
   ['/downloading', 'E-book Download Resources', 'Open a selected e-book, review its subject and description, and use the download control after the waiting period for the available resource.'],
-  ['/Attendance', 'LMS Attendance Dashboard', 'Sign in to an available LMS account, review course progress and units, and use the attendance dashboard without unrelated resources or extra setup.'],
+  ['/attendance', 'LMS Attendance Dashboard', 'Sign in to an available LMS account, review course progress and units, and use the attendance dashboard without unrelated resources or extra setup.'],
   ['/blog', 'Software, Security and Technical Notes', 'Read practical explanations and field observations about software projects, security practices, documentation, and team work without unrelated coverage.'],
   ['/blog/weak-password-habits', 'Understanding Weak Password Habits and Safer Fixes', 'Learn practical ways to stop password reuse, use a password manager, add stronger account protection, and respond when account credentials are exposed.'],
   ['/blog/one-bug-one-log', 'Debugging Intermittent Production Software Bugs', 'A practical debugging approach for intermittent production failures, including timelines, correlation data, focused hypotheses, and controlled reproduction.'],

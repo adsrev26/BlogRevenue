@@ -6,8 +6,8 @@
 /ebooks /ebooks/index.html 200
 /downloading /downloading/index.html 200
 /downloading/* /downloading/index.html 200
-/Attendance /Attendance/index.html 200
-/Attendance/* /Attendance/index.html 200
+/attendance /attendance/index.html 200
+/attendance/* /attendance/index.html 200
 /blog/weak-password-habits /blog/weak-password-habits/index.html 200
 /blog/one-bug-one-log /blog/one-bug-one-log/index.html 200
 /blog/zero-trust-policy /blog/zero-trust-policy/index.html 200

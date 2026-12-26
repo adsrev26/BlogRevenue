@@ -60,7 +60,7 @@ export function SiteHeader({ dark = false }) {
         <p className="mobile-menu-heading">Navigate</p>
         <NavLink to="/mcq" onClick={() => setOpen(false)}>MCQ</NavLink>
         <NavLink to="/ebooks" onClick={() => setOpen(false)}>E-books</NavLink>
-        <NavLink to="/Attendance" onClick={() => setOpen(false)}>Attendance</NavLink>
+        <NavLink to="/attendance" onClick={() => setOpen(false)}>Attendance</NavLink>
         <NavLink to="/blog" onClick={() => setOpen(false)}>Blog</NavLink>
       </nav>
     </header>
@@ -81,7 +81,7 @@ function AppContent() {
           <Route path="/ebooks" element={<EbooksPage />} />
           <Route path="/downloading" element={<Downloading />} />
           <Route path="/downloading/*" element={<Downloading />} />
-          <Route path="/Attendance/*" element={<AttendanceHelper />} />
+          <Route path="/attendance/*" element={<AttendanceHelper />} />
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/weak-password-habits" element={<WeakPasswordHabits />} />
           <Route path="/blog/one-bug-one-log" element={<OneBugOneLog />} />

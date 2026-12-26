@@ -244,7 +244,7 @@ function CourseUnitsPage({ courses, unitProgress, courseState, onStartUnitAuto, 
   const course = courses.find((item) => item.Coursecode === decodeURIComponent(courseCode || ''));
 
   if (!course) {
-    return <Navigate to="/Attendance/courses" replace />;
+    return <Navigate to="/attendance/courses" replace />;
   }
 
   return (
@@ -515,7 +515,7 @@ const AttendanceHelper = ()=> {
     sessionStorage.removeItem(ATTENDANCE_STORAGE_KEY);
     setPassword('');
     setLastSyncedAt(null);
-    navigate('/Attendance');
+    navigate('/attendance');
   };
 
   const scheduleRecheckIn10s = () => {
@@ -552,7 +552,7 @@ const AttendanceHelper = ()=> {
       return;
     }
     const ok = await fetchCourses({ userId, password, platform });
-    if (ok) navigate('/Attendance/courses');
+    if (ok) navigate('/attendance/courses');
   };
 
   const overallProgress = useMemo(() => {
@@ -582,7 +582,7 @@ const AttendanceHelper = ()=> {
   const startCourseAuto = (course, unitIndex = null) => {
     if (!password) {
       setPopup('For security, re-enter your password before starting course automation.');
-      navigate('/Attendance');
+      navigate('/attendance');
       return;
     }
     const semester = Number(course.Semester ?? course.semester ?? 1) || 1;
@@ -817,11 +817,11 @@ const AttendanceHelper = ()=> {
                 overallProgress={overallProgress}
                 refreshCountdown={refreshCountdown}
                 lastSyncedAt={lastSyncedAt}
-                onContinue={(course) => navigate(`/Attendance/courses/${encodeURIComponent(course.Coursecode)}`)}
+                onContinue={(course) => navigate(`/attendance/courses/${encodeURIComponent(course.Coursecode)}`)}
                 onChangeAccount={handleLogout}
               />
             ) : (
-              <Navigate to="/Attendance" replace />
+              <Navigate to="/attendance" replace />
             )
           }
         />
@@ -834,11 +834,11 @@ const AttendanceHelper = ()=> {
               unitProgress={unitProgress}
               courseState={courseState}
               onStartUnitAuto={startCourseAuto}
-              onBack={() => navigate('/Attendance/courses')}
+              onBack={() => navigate('/attendance/courses')}
             />
           }
         />
-        <Route path="*" element={<Navigate to="/Attendance" replace />} />
+        <Route path="*" element={<Navigate to="/attendance" replace />} />
       </Routes>
     </Shell>
   );
