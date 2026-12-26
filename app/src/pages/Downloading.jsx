@@ -2,7 +2,6 @@ import React from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { SiteHeader } from '../App'
 import { books } from './EbooksPage'
-import NativeMobileBanner from '../components/NativeMobileBanner'
 import './Downloading.css'
 
 const DOWNLOAD_SECONDS = 30
@@ -168,9 +167,6 @@ export default function Downloading() {
           </button>
         </section>
       </main>
-      <footer className="downloading-mobile-ad-footer">
-        <NativeMobileBanner />
-      </footer>
     </div>
   )
 }

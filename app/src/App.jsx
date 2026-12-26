@@ -1,5 +1,5 @@
 import React from 'react'
-import { BrowserRouter, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import { BrowserRouter, Navigate, NavLink, Route, Routes } from 'react-router-dom'
 import AdsComponent from './components/AdsComponent'
 import NativeMobileBanner from './components/NativeMobileBanner'
 
@@ -68,15 +68,6 @@ export function SiteHeader({ dark = false }) {
 }
 
 function AppContent() {
-  const { pathname } = useLocation()
-  const showNativeMobileFooter =
-    pathname === '/mcq' ||
-    pathname.startsWith('/mcq/') ||
-    pathname === '/attendence' ||
-    pathname.startsWith('/attendence/') ||
-    pathname === '/blog' ||
-    pathname.startsWith('/blog/')
-
   return (
     <div className="app-shell">
       <AdsComponent placement="header" />
@@ -103,7 +94,7 @@ function AppContent() {
           <Route path="*" element={<Navigate to="/" replace />} />
         </Routes>
       </React.Suspense>
-      {showNativeMobileFooter && <NativeMobileBanner />}
+      <NativeMobileBanner />
     </div>
   )
 }

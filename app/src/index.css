@@ -749,8 +749,19 @@ a { color: inherit; }
   to { background-position: 28px 0; }
 }
 
-.native-mobile-banner {
-  display: none;
+.native-banner {
+  width: 100%;
+  min-height: 120px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 12px;
+}
+
+.native-mobile-banner-mount,
+.native-mobile-banner-mount > div {
+  width: 100%;
+  max-width: 960px;
 }
 
 .downloading-mobile-ad-footer {
@@ -784,10 +795,10 @@ a { color: inherit; }
     height: 250px;
   }
 
-  .native-mobile-banner {
+  .native-banner {
     display: block;
     width: 100%;
-    aspect-ratio: 4 / 1;
+    min-height: 80px;
   }
 
   .native-mobile-banner-mount,
