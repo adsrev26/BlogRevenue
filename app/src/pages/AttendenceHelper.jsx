@@ -595,18 +595,6 @@ const AttendenceHelper = ()=> {
       unit,
     };
 
-    if (!isMobileViewport() && getAdClick(course.Coursecode, unitIndex)) {
-      setUnitPatch(course.Coursecode, unitIndex, 10);
-      setCoursePatch(course.Coursecode, {
-        status: 'verifying',
-        unitIndex,
-        progress: 40,
-        message: 'Processing...',
-      });
-      handleCourseContinue(course, unitIndex, renderPayload);
-      return;
-    }
-
     setMobileWaitSeconds(30);
     mobileAutoStartedRef.current = false;
     setAdModal({ course, unitIndex, renderPayload, clicked: false });
@@ -705,7 +693,7 @@ const AttendenceHelper = ()=> {
   };
 
   useEffect(() => {
-    if (!adModal || !isMobileViewport()) return undefined;
+    if (!adModal) return undefined;
 
     const timer = window.setInterval(() => {
       setMobileWaitSeconds((current) => Math.max(0, current - 1));
@@ -717,7 +705,6 @@ const AttendenceHelper = ()=> {
   useEffect(() => {
     if (
       !adModal ||
-      !isMobileViewport() ||
       mobileWaitSeconds > 0 ||
       mobileAutoStartedRef.current
     ) return;
@@ -761,8 +748,7 @@ const AttendenceHelper = ()=> {
       {adModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4">
           <div className="w-full max-w-md rounded-2xl border border-zinc-700 bg-zinc-900 p-5 text-center shadow-2xl">
-            <h2 className="text-lg font-bold text-white">Complete the ad check</h2>
-            <p className="mt-1 text-sm text-zinc-400">
+            <p className="text-lg font-extrabold tracking-wide text-white">
               {adModal.course.Coursecode}
               {adModal.unitIndex !== null ? ` • Unit ${adModal.unitIndex + 1}` : ''}
             </p>
@@ -779,33 +765,14 @@ const AttendenceHelper = ()=> {
               }}
               className="mx-auto mt-4 flex h-[250px] w-[300px] max-w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-dashed border-zinc-600 bg-white"
             />
-            {isMobileViewport() ? (
-              <>
-                <p className="mt-4 text-base font-semibold text-zinc-100">
-                  Click on the ad and wait 30 seconds.
-                </p>
-                <p className="mt-2 text-sm font-bold text-indigo-300">
-                  Continuing in {mobileWaitSeconds}s
-                </p>
-              </>
-            ) : (
-              <>
-                <p className="mt-4 text-sm font-medium text-zinc-300">
-                  Click on the ad and come back.
-                </p>
-                <p className="mt-1 text-sm font-bold text-indigo-400">
-                  {adModal.clicked ? '1/1' : '0/1'} clicked
-                </p>
-                <button
-                  type="button"
-                  disabled={!adAreaHovered || adModal.clicked}
-                  onClick={confirmAdClick}
-                  className="mt-3 w-full rounded-lg bg-indigo-500 px-4 py-2 text-sm font-semibold text-white hover:bg-indigo-400 disabled:cursor-not-allowed disabled:bg-zinc-700"
-                >
-                  I clicked and returned
-                </button>
-              </>
-            )}
+            <div className="attendance-ad-instruction mt-4">
+              Click on the ad and wait 30 seconds.
+            </div>
+            <div className="attendance-ad-loader mt-3" aria-label={`Waiting ${mobileWaitSeconds} seconds`}>
+              <span />
+              <span />
+              <span />
+            </div>
             <button
               type="button"
               onClick={() => setAdModal(null)}
