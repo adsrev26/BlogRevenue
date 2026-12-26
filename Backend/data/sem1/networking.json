@@ -1,0 +1,129 @@
+{
+    "courses": [
+        {
+            "CourseCode": "ECAP453",
+            "units": [
+                {
+                    "unit": 1,
+                    "videos": [
+                        {"VideoId": "10974", "TotalTimeInSec": 1136},
+                        {"VideoId": "10975", "TotalTimeInSec": 1529},
+                        {"VideoId": "10976", "TotalTimeInSec": 1253},
+                        {"VideoId": "10977", "TotalTimeInSec": 1977}
+                    ]
+                },
+                {
+                    "unit": 2,
+                    "videos": [
+                        {"VideoId": "10978", "TotalTimeInSec": 678},
+                        {"VideoId": "10979", "TotalTimeInSec": 739},
+                        {"VideoId": "10980", "TotalTimeInSec": 596}
+                    ]
+                },
+                {
+                    "unit": 3,
+                    "videos": [
+                        {"VideoId": "10981", "TotalTimeInSec": 1547},
+                        {"VideoId": "10982", "TotalTimeInSec": 1152},
+                        {"VideoId": "10983", "TotalTimeInSec": 5017}
+                    ]
+                },
+                {
+                    "unit": 4,
+                    "videos": [
+                        {"VideoId": "10984", "TotalTimeInSec": 2703},
+                        {"VideoId": "10985", "TotalTimeInSec": 2009}
+                    ]
+                },
+                {
+                    "unit": 5,
+                    "videos": [
+                        {"VideoId": "10986", "TotalTimeInSec": 1567},
+                        {"VideoId": "10987", "TotalTimeInSec": 1681},
+                        {"VideoId": "10988", "TotalTimeInSec": 1713}
+                    ]
+                },
+                {
+                    "unit": 6,
+                    "videos": [
+                        {"VideoId": "10989", "TotalTimeInSec": 2021},
+                        {"VideoId": "10990", "TotalTimeInSec": 1195},
+                        {"VideoId": "10991", "TotalTimeInSec": 1088},
+                        {"VideoId": "10992", "TotalTimeInSec": 674},
+                        {"VideoId": "10993", "TotalTimeInSec": 1389},
+                        {"VideoId": "10994", "TotalTimeInSec": 1143}
+                    ]
+                },
+                {
+                    "unit": 7,
+                    "videos": [
+                        {"VideoId": "10995", "TotalTimeInSec": 814},
+                        {"VideoId": "10996", "TotalTimeInSec": 1245},
+                        {"VideoId": "10997", "TotalTimeInSec": 1115},
+                        {"VideoId": "10998", "TotalTimeInSec": 536}
+                    ]
+                },
+                {
+                    "unit": 8,
+                    "videos": [
+                        {"VideoId": "10999", "TotalTimeInSec": 938},
+                        {"VideoId": "11000", "TotalTimeInSec": 938},
+                        {"VideoId": "11001", "TotalTimeInSec": 1649},
+                        {"VideoId": "11002", "TotalTimeInSec": 1244},
+                        {"VideoId": "11003", "TotalTimeInSec": 87},
+                        {"VideoId": "11004", "TotalTimeInSec": 2913}
+                    ]
+                },
+                {
+                    "unit": 9,
+                    "videos": [
+                        {"VideoId": "11005", "TotalTimeInSec": 1537},
+                        {"VideoId": "11006", "TotalTimeInSec": 1062},
+                        {"VideoId": "11007", "TotalTimeInSec": 1236}
+                    ]
+                },
+                {
+                    "unit": 10,
+                    "videos": [
+                        {"VideoId": "11008", "TotalTimeInSec": 674},
+                        {"VideoId": "11009", "TotalTimeInSec": 2030}
+                    ]
+                },
+                {
+                    "unit": 11,
+                    "videos": [
+                        {"VideoId": "11010", "TotalTimeInSec": 1395},
+                        {"VideoId": "11011", "TotalTimeInSec": 1171}
+                    ]
+                },
+                {
+                    "unit": 12,
+                    "videos": [
+                        {"VideoId": "11012", "TotalTimeInSec": 1941},
+                        {"VideoId": "11013", "TotalTimeInSec": 1487},
+                        {"VideoId": "11014", "TotalTimeInSec": 1487},
+                        {"VideoId": "11015", "TotalTimeInSec": 1530}
+                    ]
+                },
+                {
+                    "unit": 13,
+                    "videos": [
+                        {"VideoId": "11016", "TotalTimeInSec": 552},
+                        {"VideoId": "11017", "TotalTimeInSec": 1279},
+                        {"VideoId": "11018", "TotalTimeInSec": 734}
+                    ]
+                },
+                {
+                    "unit": 14,
+                    "videos": [
+                        {"VideoId": "11019", "TotalTimeInSec": 1291},
+                        {"VideoId": "11020", "TotalTimeInSec": 1291},
+                        {"VideoId": "11021", "TotalTimeInSec": 623},
+                        {"VideoId": "11022", "TotalTimeInSec": 669},
+                        {"VideoId": "11023", "TotalTimeInSec": 1231}
+                    ]
+                }
+            ]
+        }
+    ]
+}

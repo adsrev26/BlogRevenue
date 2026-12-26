@@ -1,0 +1,107 @@
+{
+    "courses": [
+        {
+            "CourseCode": "ECAP437",
+            "units": [
+                {
+                    "unit": 1,
+                    "videos": [
+                        {"VideoId": "14113", "TotalTimeInSec": 2690},
+                        {"VideoId": "14114", "TotalTimeInSec": 1848},
+                        {"VideoId": "14115", "TotalTimeInSec": 1340}
+                    ]
+                },
+                {
+                    "unit": 2,
+                    "videos": [
+                        {"VideoId": "14116", "TotalTimeInSec": 1894},
+                        {"VideoId": "14117", "TotalTimeInSec": 1230},
+                        {"VideoId": "14118", "TotalTimeInSec": 1217},
+                        {"VideoId": "14119", "TotalTimeInSec": 1898},
+                        {"VideoId": "14120", "TotalTimeInSec": 1297},
+                        {"VideoId": "14121", "TotalTimeInSec": 1647}
+                    ]
+                },
+                {
+                    "unit": 3,
+                    "videos": [
+                        {"VideoId": "14122", "TotalTimeInSec": 1037},
+                        {"VideoId": "14123", "TotalTimeInSec": 1650}
+                    ]
+                },
+                {
+                    "unit": 4,
+                    "videos": [
+                        {"VideoId": "14124", "TotalTimeInSec": 1876},
+                        {"VideoId": "14125", "TotalTimeInSec": 2027}
+                    ]
+                },
+                {
+                    "unit": 5,
+                    "videos": [
+                        {"VideoId": "14126", "TotalTimeInSec": 1768},
+                        {"VideoId": "14127", "TotalTimeInSec": 1768},
+                        {"VideoId": "14128", "TotalTimeInSec": 1767},
+                        {"VideoId": "14129", "TotalTimeInSec": 987},
+                        {"VideoId": "14130", "TotalTimeInSec": 1781},
+                        {"VideoId": "14131", "TotalTimeInSec": 1781},
+                        {"VideoId": "14132", "TotalTimeInSec": 2622}
+                    ]
+                },
+                {
+                    "unit": 6,
+                    "videos": [
+                        {"VideoId": "14133", "TotalTimeInSec": 2372},
+                        {"VideoId": "14134", "TotalTimeInSec": 1503}
+                    ]
+                },
+                {
+                    "unit": 7,
+                    "videos": [
+                        {"VideoId": "14135", "TotalTimeInSec": 1588},
+                        {"VideoId": "14136", "TotalTimeInSec": 1588},
+                        {"VideoId": "14137", "TotalTimeInSec": 1901}
+                    ]
+                },
+                {
+                    "unit": 8,
+                    "videos": [
+                        {"VideoId": "14138", "TotalTimeInSec": 1407},
+                        {"VideoId": "14139", "TotalTimeInSec": 1522}
+                    ]
+                },
+                {
+                    "unit": 9,
+                    "videos": [
+                        {"VideoId": "14140", "TotalTimeInSec": 1178},
+                        {"VideoId": "14141", "TotalTimeInSec": 1543}
+                    ]
+                },
+                {
+                    "unit": 10,
+                    "videos": [
+                        {"VideoId": "14142", "TotalTimeInSec": 1222},
+                        {"VideoId": "14143", "TotalTimeInSec": 1952}
+                    ]
+                },
+                {
+                    "unit": 11,
+                    "videos": [
+                        {"VideoId": "14144", "TotalTimeInSec": 1822},
+                        {"VideoId": "14145", "TotalTimeInSec": 1696}
+                    ]
+                },
+                {
+                    "unit": 12,
+                    "videos": [
+                        {"VideoId": "14146", "TotalTimeInSec": 1601},
+                        {"VideoId": "14147", "TotalTimeInSec": 1716},
+                        {"VideoId": "14148", "TotalTimeInSec": 858},
+                        {"VideoId": "14149", "TotalTimeInSec": 1898},
+                        {"VideoId": "14150", "TotalTimeInSec": 1168}
+                    ]
+                }
+            ]
+        }
+    ]
+}

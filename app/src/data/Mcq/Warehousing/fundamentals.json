@@ -1,0 +1,1210 @@
+{
+  "topic": "Data Warehousing and Mining",
+  "total_questions": 100,
+  "distribution": {
+    "medium": 50,
+    "hard": 50
+  },
+  "questions": [
+    {
+      "number": 1,
+      "difficulty": "medium",
+      "question": "Which warehouse function assigns an exact storage location to received goods?",
+      "options": [
+        "Put-away",
+        "Picking",
+        "Packing",
+        "Shipping"
+      ],
+      "answer": "Put-away"
+    },
+    {
+      "number": 2,
+      "difficulty": "medium",
+      "question": "Which storage method follows the principle that the oldest usable stock is dispatched first?",
+      "options": [
+        "FIFO",
+        "LIFO",
+        "FEFO",
+        "Random storage"
+      ],
+      "answer": "FIFO"
+    },
+    {
+      "number": 3,
+      "difficulty": "medium",
+      "question": "Which storage method prioritizes the earliest expiration date?",
+      "options": [
+        "FEFO",
+        "FIFO",
+        "LIFO",
+        "Slotting"
+      ],
+      "answer": "FEFO"
+    },
+    {
+      "number": 4,
+      "difficulty": "medium",
+      "question": "What is a stock keeping unit?",
+      "options": [
+        "A unique inventory item identifier",
+        "A pallet standard",
+        "A carrier code",
+        "A freight class"
+      ],
+      "answer": "A unique inventory item identifier"
+    },
+    {
+      "number": 5,
+      "difficulty": "medium",
+      "question": "What is a goods received note used for?",
+      "options": [
+        "Recording received quantity and condition",
+        "Authorizing payment",
+        "Creating a sales forecast",
+        "Scheduling labor"
+      ],
+      "answer": "Recording received quantity and condition"
+    },
+    {
+      "number": 6,
+      "difficulty": "medium",
+      "question": "What is the purpose of an advance shipping notice?",
+      "options": [
+        "Notify the receiving facility before shipment arrival",
+        "Close a purchase order",
+        "Label shelves",
+        "Reconcile payroll"
+      ],
+      "answer": "Notify the receiving facility before shipment arrival"
+    },
+    {
+      "number": 7,
+      "difficulty": "medium",
+      "question": "Which document requests the purchase of goods?",
+      "options": [
+        "Purchase requisition",
+        "Bill of lading",
+        "Packing slip",
+        "ASN"
+      ],
+      "answer": "Purchase requisition"
+    },
+    {
+      "number": 8,
+      "difficulty": "medium",
+      "question": "Which document is issued by a supplier to request payment?",
+      "options": [
+        "Invoice",
+        "Cycle count sheet",
+        "Put-away list",
+        "Route manifest"
+      ],
+      "answer": "Invoice"
+    },
+    {
+      "number": 9,
+      "difficulty": "medium",
+      "question": "What is inventory accuracy?",
+      "options": [
+        "Recorded quantity matching actual usable stock",
+        "Total purchased units",
+        "Warehouse utilization",
+        "Dock capacity"
+      ],
+      "answer": "Recorded quantity matching actual usable stock"
+    },
+    {
+      "number": 10,
+      "difficulty": "medium",
+      "question": "What is cycle counting?",
+      "options": [
+        "Periodic counting of selected inventory locations",
+        "Annual total stock count",
+        "Counting cartons during loading",
+        "Counting damaged goods"
+      ],
+      "answer": "Periodic counting of selected inventory locations"
+    },
+    {
+      "number": 11,
+      "difficulty": "medium",
+      "question": "Which ABC class typically deserves the tightest control?",
+      "options": [
+        "A items",
+        "C items",
+        "Obsolete items",
+        "Bulk items"
+      ],
+      "answer": "A items"
+    },
+    {
+      "number": 12,
+      "difficulty": "medium",
+      "question": "What is ABC analysis based on?",
+      "options": [
+        "Relative value or usage importance",
+        "Alphabetical SKU",
+        "Shelf color",
+        "Supplier country"
+      ],
+      "answer": "Relative value or usage importance"
+    },
+    {
+      "number": 13,
+      "difficulty": "medium",
+      "question": "What is a reorder point?",
+      "options": [
+        "Inventory level that triggers replenishment",
+        "Maximum pallet height",
+        "Pick face width",
+        "Dock door number"
+      ],
+      "answer": "Inventory level that triggers replenishment"
+    },
+    {
+      "number": 14,
+      "difficulty": "medium",
+      "question": "What does safety stock protect against?",
+      "options": [
+        "Demand and replenishment variability",
+        "Damaged racking",
+        "Payroll changes",
+        "Label printers"
+      ],
+      "answer": "Demand and replenishment variability"
+    },
+    {
+      "number": 15,
+      "difficulty": "medium",
+      "question": "What is economic order quantity?",
+      "options": [
+        "The replenishment quantity minimizing relevant ordering and holding costs",
+        "Maximum warehouse capacity",
+        "Daily average demand",
+        "A dock appointment"
+      ],
+      "answer": "The replenishment quantity minimizing relevant ordering and holding costs"
+    },
+    {
+      "number": 16,
+      "difficulty": "medium",
+      "question": "What is lead-time demand?",
+      "options": [
+        "Expected demand during replenishment lead time",
+        "Maximum shelf life",
+        "Carrier transit distance",
+        "Annual demand"
+      ],
+      "answer": "Expected demand during replenishment lead time"
+    },
+    {
+      "number": 17,
+      "difficulty": "medium",
+      "question": "What is a WMS?",
+      "options": [
+        "Warehouse management system",
+        "Wireless material scanner",
+        "Work measurement standard",
+        "Walkway marking specification"
+      ],
+      "answer": "Warehouse management system"
+    },
+    {
+      "number": 18,
+      "difficulty": "medium",
+      "question": "What is a TMS primarily used for?",
+      "options": [
+        "Planning and managing transportation",
+        "Warehouse lighting",
+        "Picking optimization only",
+        "Labor payroll"
+      ],
+      "answer": "Planning and managing transportation"
+    },
+    {
+      "number": 19,
+      "difficulty": "medium",
+      "question": "What is ERP primarily used for?",
+      "options": [
+        "Enterprise-wide transaction and planning data",
+        "Only forklift routing",
+        "Barcode generation",
+        "Dock safety"
+      ],
+      "answer": "Enterprise-wide transaction and planning data"
+    },
+    {
+      "number": 20,
+      "difficulty": "medium",
+      "question": "What is slotting?",
+      "options": [
+        "Assigning goods to storage locations based on operational characteristics",
+        "Counting all stock",
+        "Loading freight",
+        "Receiving purchase orders"
+      ],
+      "answer": "Assigning goods to storage locations based on operational characteristics"
+    },
+    {
+      "number": 21,
+      "difficulty": "medium",
+      "question": "What is a pick face?",
+      "options": [
+        "Primary location from which items are picked",
+        "A truck trailer",
+        "A warehouse office",
+        "A damaged-goods zone"
+      ],
+      "answer": "Primary location from which items are picked"
+    },
+    {
+      "number": 22,
+      "difficulty": "medium",
+      "question": "What is zone picking?",
+      "options": [
+        "Workers pick only within assigned warehouse zones",
+        "All workers pick entire orders",
+        "Only one SKU is picked",
+        "No WMS is used"
+      ],
+      "answer": "Workers pick only within assigned warehouse zones"
+    },
+    {
+      "number": 23,
+      "difficulty": "medium",
+      "question": "What is batch picking?",
+      "options": [
+        "A picker gathers items for multiple orders in one trip",
+        "Each pallet is checked twice",
+        "Only one SKU per batch",
+        "No route planning"
+      ],
+      "answer": "A picker gathers items for multiple orders in one trip"
+    },
+    {
+      "number": 24,
+      "difficulty": "medium",
+      "question": "What is wave picking?",
+      "options": [
+        "Picks released according to a synchronized schedule",
+        "Random selection",
+        "Only full pallets",
+        "Manual invoicing"
+      ],
+      "answer": "Picks released according to a synchronized schedule"
+    },
+    {
+      "number": 25,
+      "difficulty": "medium",
+      "question": "What is discrete order picking?",
+      "options": [
+        "One order is picked completely before another",
+        "Multiple orders are combined",
+        "Only fast movers",
+        "No labeling"
+      ],
+      "answer": "One order is picked completely before another"
+    },
+    {
+      "number": 26,
+      "difficulty": "medium",
+      "question": "What is pick-to-light?",
+      "options": [
+        "Light-directed display and confirmation for picking",
+        "Voice navigation",
+        "RFID-only storage",
+        "Automated inventory"
+      ],
+      "answer": "Light-directed display and confirmation for picking"
+    },
+    {
+      "number": 27,
+      "difficulty": "medium",
+      "question": "What is voice-directed picking?",
+      "options": [
+        "Speech instructions and confirmation for pick tasks",
+        "A public address system",
+        "Temperature monitoring",
+        "A routing protocol"
+      ],
+      "answer": "Speech instructions and confirmation for pick tasks"
+    },
+    {
+      "number": 28,
+      "difficulty": "medium",
+      "question": "What is cartonization?",
+      "options": [
+        "Selecting appropriate packaging and pack patterns",
+        "Counting cartons",
+        "Pallet stacking",
+        "Cycle counting"
+      ],
+      "answer": "Selecting appropriate packaging and pack patterns"
+    },
+    {
+      "number": 29,
+      "difficulty": "medium",
+      "question": "What is cross-docking?",
+      "options": [
+        "Direct transfer from inbound to outbound with minimal storage",
+        "Bulk floor storage",
+        "Long-term quarantine",
+        "Reverse logistics"
+      ],
+      "answer": "Direct transfer from inbound to outbound with minimal storage"
+    },
+    {
+      "number": 30,
+      "difficulty": "medium",
+      "question": "What is deconsolidation?",
+      "options": [
+        "Breaking large inbound shipments into smaller flows",
+        "Combining pallets",
+        "Merging purchase orders",
+        "Destroying stock"
+      ],
+      "answer": "Breaking large inbound shipments into smaller flows"
+    },
+    {
+      "number": 31,
+      "difficulty": "medium",
+      "question": "What is consolidation in outbound logistics?",
+      "options": [
+        "Combining compatible orders or shipments",
+        "Spreading pallets randomly",
+        "Unloading inventory",
+        "Splitting SKUs"
+      ],
+      "answer": "Combining compatible orders or shipments"
+    },
+    {
+      "number": 32,
+      "difficulty": "medium",
+      "question": "What is a yard management system used for?",
+      "options": [
+        "Managing trailers and yard movements",
+        "Shelf labeling",
+        "Employee scheduling",
+        "Invoice reconciliation"
+      ],
+      "answer": "Managing trailers and yard movements"
+    },
+    {
+      "number": 33,
+      "difficulty": "medium",
+      "question": "What is a dock appointment?",
+      "options": [
+        "Reserved inbound or outbound dock time",
+        "A safety inspection",
+        "A purchase order",
+        "A cycle count"
+      ],
+      "answer": "Reserved inbound or outbound dock time"
+    },
+    {
+      "number": 34,
+      "difficulty": "medium",
+      "question": "What is load planning?",
+      "options": [
+        "Allocating goods efficiently to transport equipment",
+        "Invoice posting",
+        "Shelf cleaning",
+        "SKU creation"
+      ],
+      "answer": "Allocating goods efficiently to transport equipment"
+    },
+    {
+      "number": 35,
+      "difficulty": "medium",
+      "question": "What is cubing?",
+      "options": [
+        "Matching cargo volume and shape to available capacity",
+        "Counting cycles",
+        "Weighing only",
+        "Locating aisles"
+      ],
+      "answer": "Matching cargo volume and shape to available capacity"
+    },
+    {
+      "number": 36,
+      "difficulty": "medium",
+      "question": "What is deadheading?",
+      "options": [
+        "Operating transport equipment empty",
+        "Loading mixed goods",
+        "Cross-docking",
+        "Cycle counting"
+      ],
+      "answer": "Operating transport equipment empty"
+    },
+    {
+      "number": 37,
+      "difficulty": "medium",
+      "question": "What is palletization?",
+      "options": [
+        "Grouping goods on pallets for handling",
+        "Counting pallet labels",
+        "Measuring aisle width",
+        "Receiving invoices"
+      ],
+      "answer": "Grouping goods on pallets for handling"
+    },
+    {
+      "number": 38,
+      "difficulty": "medium",
+      "question": "What is a pallet footprint?",
+      "options": [
+        "Base area occupied by a pallet load",
+        "Pallet weight only",
+        "Pallet height only",
+        "Carrier insurance"
+      ],
+      "answer": "Base area occupied by a pallet load"
+    },
+    {
+      "number": 39,
+      "difficulty": "medium",
+      "question": "What is stacking stability affected by?",
+      "options": [
+        "Load weight, condition, pattern, and equipment limits",
+        "Only SKU name",
+        "Only aisle width",
+        "Only warehouse age"
+      ],
+      "answer": "Load weight, condition, pattern, and equipment limits"
+    },
+    {
+      "number": 40,
+      "difficulty": "medium",
+      "question": "What is a load-beam connector used for?",
+      "options": [
+        "Joining rack beams to uprights",
+        "Supporting cartons",
+        "Labeling bins",
+        "Scanning pallets"
+      ],
+      "answer": "Joining rack beams to uprights"
+    },
+    {
+      "number": 41,
+      "difficulty": "medium",
+      "question": "What is rack anchoring?",
+      "options": [
+        "Securing rack uprights to the floor",
+        "Painting aisles",
+        "Stacking cartons",
+        "Labeling pallets"
+      ],
+      "answer": "Securing rack uprights to the floor"
+    },
+    {
+      "number": 42,
+      "difficulty": "medium",
+      "question": "What is rack inspection intended to identify?",
+      "options": [
+        "Damage, instability, and unsafe alterations",
+        "Only inventory value",
+        "Supplier performance",
+        "Truck fuel use"
+      ],
+      "answer": "Damage, instability, and unsafe alterations"
+    },
+    {
+      "number": 43,
+      "difficulty": "medium",
+      "question": "What is a flue space?",
+      "options": [
+        "Required clearance for fire protection and sprinkler discharge",
+        "A pick lane",
+        "A dock bay",
+        "A storage location"
+      ],
+      "answer": "Required clearance for fire protection and sprinkler discharge"
+    },
+    {
+      "number": 44,
+      "difficulty": "medium",
+      "question": "What is a sprinkler clearance?",
+      "options": [
+        "Required unobstructed vertical space below sprinklers",
+        "A truck route",
+        "A pallet label",
+        "A quarantine zone"
+      ],
+      "answer": "Required unobstructed vertical space below sprinklers"
+    },
+    {
+      "number": 45,
+      "difficulty": "medium",
+      "question": "What is a pedestrian aisle?",
+      "options": [
+        "A designated route for people separate from material handling",
+        "A fast-pick shelf",
+        "A trailer lane",
+        "A rack upright"
+      ],
+      "answer": "A designated route for people separate from material handling"
+    },
+    {
+      "number": 46,
+      "difficulty": "medium",
+      "question": "What is lockout/tagout used for?",
+      "options": [
+        "Preventing unexpected energization during service",
+        "Labeling inventory",
+        "Tracking shipments",
+        "Scheduling shifts"
+      ],
+      "answer": "Preventing unexpected energization during service"
+    },
+    {
+      "number": 47,
+      "difficulty": "medium",
+      "question": "What is a job hazard analysis?",
+      "options": [
+        "Breaking work into steps and identifying controls",
+        "A payroll review",
+        "A route map",
+        "An inventory audit"
+      ],
+      "answer": "Breaking work into steps and identifying controls"
+    },
+    {
+      "number": 48,
+      "difficulty": "medium",
+      "question": "What is PPE?",
+      "options": [
+        "Personal protective equipment",
+        "Product packaging equipment",
+        "Pallet planning engine",
+        "Preferred pick equipment"
+      ],
+      "answer": "Personal protective equipment"
+    },
+    {
+      "number": 49,
+      "difficulty": "medium",
+      "question": "What is ergonomics in warehousing?",
+      "options": [
+        "Designing work to reduce physical strain and injury",
+        "Inventory forecasting",
+        "Truck scheduling",
+        "Label printing"
+      ],
+      "answer": "Designing work to reduce physical strain and injury"
+    },
+    {
+      "number": 50,
+      "difficulty": "medium",
+      "question": "What is musculoskeletal injury risk increased by?",
+      "options": [
+        "Awkward posture, force, repetition, and poor layout",
+        "A barcode label",
+        "FIFO storage",
+        "ERP"
+      ],
+      "answer": "Awkward posture, force, repetition, and poor layout"
+    },
+    {
+      "number": 51,
+      "difficulty": "hard",
+      "question": "What is data mining?",
+      "options": [
+        "Discovery of patterns and knowledge from data",
+        "Copying databases",
+        "Database normalization",
+        "Only report generation"
+      ],
+      "answer": "Discovery of patterns and knowledge from data"
+    },
+    {
+      "number": 52,
+      "difficulty": "hard",
+      "question": "What is knowledge discovery in databases?",
+      "options": [
+        "Iterative process converting data into useful knowledge",
+        "A backup process",
+        "A transaction protocol",
+        "A schema-only task"
+      ],
+      "answer": "Iterative process converting data into useful knowledge"
+    },
+    {
+      "number": 53,
+      "difficulty": "hard",
+      "question": "What is a data warehouse?",
+      "options": [
+        "Integrated subject-oriented historical analytical data repository",
+        "A transaction-only database",
+        "A single CSV",
+        "A backup archive"
+      ],
+      "answer": "Integrated subject-oriented historical analytical data repository"
+    },
+    {
+      "number": 54,
+      "difficulty": "hard",
+      "question": "What is data mart?",
+      "options": [
+        "A focused analytical subset or service for a subject or department",
+        "A raw source",
+        "An OLTP table",
+        "A backup"
+      ],
+      "answer": "A focused analytical subset or service for a subject or department"
+    },
+    {
+      "number": 55,
+      "difficulty": "hard",
+      "question": "What is ETL?",
+      "options": [
+        "Extract, transform, and load process",
+        "Encrypt, transfer, log",
+        "Execute, test, list",
+        "Export, truncate, link"
+      ],
+      "answer": "Extract, transform, and load process"
+    },
+    {
+      "number": 56,
+      "difficulty": "hard",
+      "question": "What is ELT?",
+      "options": [
+        "Extract, load, and transform in a target system",
+        "Encrypt, load, transfer",
+        "Extract, link, truncate",
+        "Execute, load, test"
+      ],
+      "answer": "Extract, load, and transform in a target system"
+    },
+    {
+      "number": 57,
+      "difficulty": "hard",
+      "question": "What is a star schema?",
+      "options": [
+        "Fact table joined to dimension tables",
+        "One normalized transaction table",
+        "Only a fact table",
+        "Only dimensions"
+      ],
+      "answer": "Fact table joined to dimension tables"
+    },
+    {
+      "number": 58,
+      "difficulty": "hard",
+      "question": "What is a snowflake schema?",
+      "options": [
+        "Normalized dimension hierarchy around a fact table",
+        "No dimensions",
+        "A denormalized fact",
+        "A graph schema"
+      ],
+      "answer": "Normalized dimension hierarchy around a fact table"
+    },
+    {
+      "number": 59,
+      "difficulty": "hard",
+      "question": "What is a fact table?",
+      "options": [
+        "Central quantitative measures and foreign keys",
+        "A dimension lookup",
+        "A source log",
+        "An index"
+      ],
+      "answer": "Central quantitative measures and foreign keys"
+    },
+    {
+      "number": 60,
+      "difficulty": "hard",
+      "question": "What is a dimension table?",
+      "options": [
+        "Descriptive attributes used for analysis",
+        "Only transaction measures",
+        "A backup table",
+        "An audit log"
+      ],
+      "answer": "Descriptive attributes used for analysis"
+    },
+    {
+      "number": 61,
+      "difficulty": "hard",
+      "question": "What is a factless fact table?",
+      "options": [
+        "Fact table recording events or relationships without additive measures",
+        "A table with no rows",
+        "A dimension table",
+        "A staging table"
+      ],
+      "answer": "Fact table recording events or relationships without additive measures"
+    },
+    {
+      "number": 62,
+      "difficulty": "hard",
+      "question": "What is a slowly changing dimension?",
+      "options": [
+        "Dimension whose attribute changes are managed over time",
+        "A frozen dimension",
+        "A fast fact",
+        "An ETL error"
+      ],
+      "answer": "Dimension whose attribute changes are managed over time"
+    },
+    {
+      "number": 63,
+      "difficulty": "hard",
+      "question": "What is SCD Type 1?",
+      "options": [
+        "Overwrite dimension attribute without history",
+        "Maintain full history",
+        "Use a bridge table",
+        "Delete dimension"
+      ],
+      "answer": "Overwrite dimension attribute without history"
+    },
+    {
+      "number": 64,
+      "difficulty": "hard",
+      "question": "What is SCD Type 2?",
+      "options": [
+        "Create a new row to preserve history",
+        "Overwrite value",
+        "Normalize fact",
+        "Delete old record"
+      ],
+      "answer": "Create a new row to preserve history"
+    },
+    {
+      "number": 65,
+      "difficulty": "hard",
+      "question": "What is a surrogate key?",
+      "options": [
+        "Warehouse-generated stable identifier for a dimension row",
+        "A natural business key only",
+        "A password",
+        "A physical address"
+      ],
+      "answer": "Warehouse-generated stable identifier for a dimension row"
+    },
+    {
+      "number": 66,
+      "difficulty": "hard",
+      "question": "What is a conformed dimension?",
+      "options": [
+        "Dimension consistently defined across processes or marts",
+        "A local dimension",
+        "A junk dimension",
+        "A degenerate dimension"
+      ],
+      "answer": "Dimension consistently defined across processes or marts"
+    },
+    {
+      "number": 67,
+      "difficulty": "hard",
+      "question": "What is a junk dimension?",
+      "options": [
+        "Low-cardinality flags and indicators combined in one dimension",
+        "A table of invalid rows",
+        "A fact table",
+        "A partition"
+      ],
+      "answer": "Low-cardinality flags and indicators combined in one dimension"
+    },
+    {
+      "number": 68,
+      "difficulty": "hard",
+      "question": "What is a degenerate dimension?",
+      "options": [
+        "Dimension key stored in fact without a separate dimension table",
+        "An invalid key",
+        "A snowflake level",
+        "A surrogate"
+      ],
+      "answer": "Dimension key stored in fact without a separate dimension table"
+    },
+    {
+      "number": 69,
+      "difficulty": "hard",
+      "question": "What is a grain?",
+      "options": [
+        "Level of detail represented by one fact row",
+        "A partition key",
+        "A dimension name",
+        "A report title"
+      ],
+      "answer": "Level of detail represented by one fact row"
+    },
+    {
+      "number": 70,
+      "difficulty": "hard",
+      "question": "What is additive measure?",
+      "options": [
+        "Measure summable across relevant dimensions",
+        "Text measure",
+        "Only ratio",
+        "A key"
+      ],
+      "answer": "Measure summable across relevant dimensions"
+    },
+    {
+      "number": 71,
+      "difficulty": "hard",
+      "question": "What is non-additive measure?",
+      "options": [
+        "Measure that should not be summed across dimensions",
+        "Any count",
+        "Always additive",
+        "A surrogate"
+      ],
+      "answer": "Measure that should not be summed across dimensions"
+    },
+    {
+      "number": 72,
+      "difficulty": "hard",
+      "question": "What is semi-additive measure?",
+      "options": [
+        "Measure summable across some dimensions but not time",
+        "Additive everywhere",
+        "Never additive",
+        "Text-only"
+      ],
+      "answer": "Measure summable across some dimensions but not time"
+    },
+    {
+      "number": 73,
+      "difficulty": "hard",
+      "question": "What is a data pipeline?",
+      "options": [
+        "Series of data movement and processing stages",
+        "Only an API",
+        "A report",
+        "A backup"
+      ],
+      "answer": "Series of data movement and processing stages"
+    },
+    {
+      "number": 74,
+      "difficulty": "hard",
+      "question": "What is data lineage?",
+      "options": [
+        "Traceable origin and transformations of data",
+        "Data encryption",
+        "A data type",
+        "A schema only"
+      ],
+      "answer": "Traceable origin and transformations of data"
+    },
+    {
+      "number": 75,
+      "difficulty": "hard",
+      "question": "What is data quality profiling?",
+      "options": [
+        "Assessing completeness, validity, consistency, and distribution",
+        "Only data deletion",
+        "Only schema naming",
+        "Only compression"
+      ],
+      "answer": "Assessing completeness, validity, consistency, and distribution"
+    },
+    {
+      "number": 76,
+      "difficulty": "hard",
+      "question": "What is master data management?",
+      "options": [
+        "Governance of shared authoritative business entities",
+        "Backup of facts",
+        "Only ETL scheduling",
+        "Only report layout"
+      ],
+      "answer": "Governance of shared authoritative business entities"
+    },
+    {
+      "number": 77,
+      "difficulty": "hard",
+      "question": "What is OLAP?",
+      "options": [
+        "Online analytical processing for multidimensional analysis",
+        "Online transaction locking",
+        "A backup standard",
+        "A mining algorithm"
+      ],
+      "answer": "Online analytical processing for multidimensional analysis"
+    },
+    {
+      "number": 78,
+      "difficulty": "hard",
+      "question": "What is ROLAP?",
+      "options": [
+        "OLAP implemented over relational storage",
+        "OLAP with no dimensions",
+        "Only in-memory",
+        "A transaction protocol"
+      ],
+      "answer": "OLAP implemented over relational storage"
+    },
+    {
+      "number": 79,
+      "difficulty": "hard",
+      "question": "What is MOLAP?",
+      "options": [
+        "OLAP using multidimensional storage structures",
+        "OLAP in flat text",
+        "A normalization rule",
+        "A fact table"
+      ],
+      "answer": "OLAP using multidimensional storage structures"
+    },
+    {
+      "number": 80,
+      "difficulty": "hard",
+      "question": "What is HOLAP?",
+      "options": [
+        "Hybrid OLAP combining relational and multidimensional components",
+        "Only relational",
+        "Only multidimensional",
+        "A schema validator"
+      ],
+      "answer": "Hybrid OLAP combining relational and multidimensional components"
+    },
+    {
+      "number": 81,
+      "difficulty": "hard",
+      "question": "What is roll-up in OLAP?",
+      "options": [
+        "Aggregation moving to a higher hierarchy level",
+        "Detail drill-down",
+        "Schema normalization",
+        "Column encryption"
+      ],
+      "answer": "Aggregation moving to a higher hierarchy level"
+    },
+    {
+      "number": 82,
+      "difficulty": "hard",
+      "question": "What is drill-down?",
+      "options": [
+        "Navigation from summary to greater detail",
+        "Aggregation to summary",
+        "Deleting detail",
+        "A join"
+      ],
+      "answer": "Navigation from summary to greater detail"
+    },
+    {
+      "number": 83,
+      "difficulty": "hard",
+      "question": "What is slice?",
+      "options": [
+        "Fixing one dimension to inspect a subset",
+        "Fixing every dimension",
+        "Dropping data",
+        "Sorting only"
+      ],
+      "answer": "Fixing one dimension to inspect a subset"
+    },
+    {
+      "number": 84,
+      "difficulty": "hard",
+      "question": "What is dice?",
+      "options": [
+        "Selecting ranges or sets across multiple dimensions",
+        "Only one row",
+        "Only a fact",
+        "A backup"
+      ],
+      "answer": "Selecting ranges or sets across multiple dimensions"
+    },
+    {
+      "number": 85,
+      "difficulty": "hard",
+      "question": "What is classification?",
+      "options": [
+        "Assigning instances to predefined classes",
+        "Finding unknown groups",
+        "Sorting records",
+        "Reducing dimensions"
+      ],
+      "answer": "Assigning instances to predefined classes"
+    },
+    {
+      "number": 86,
+      "difficulty": "hard",
+      "question": "What is clustering?",
+      "options": [
+        "Grouping similar instances without predefined labels",
+        "Assigning known labels",
+        "Joining tables",
+        "Indexing"
+      ],
+      "answer": "Grouping similar instances without predefined labels"
+    },
+    {
+      "number": 87,
+      "difficulty": "hard",
+      "question": "What is association rule mining?",
+      "options": [
+        "Finding relationships and frequent co-occurrences",
+        "Normalizing data",
+        "Classifying labels",
+        "Clustering pixels"
+      ],
+      "answer": "Finding relationships and frequent co-occurrences"
+    },
+    {
+      "number": 88,
+      "difficulty": "hard",
+      "question": "What is a frequent itemset?",
+      "options": [
+        "Set of items occurring together above a support threshold",
+        "Every item in a transaction",
+        "An outlier",
+        "A dimension"
+      ],
+      "answer": "Set of items occurring together above a support threshold"
+    },
+    {
+      "number": 89,
+      "difficulty": "hard",
+      "question": "What is support?",
+      "options": [
+        "Fraction of transactions containing an itemset",
+        "Rule confidence",
+        "Lift only",
+        "Accuracy"
+      ],
+      "answer": "Fraction of transactions containing an itemset"
+    },
+    {
+      "number": 90,
+      "difficulty": "hard",
+      "question": "What is confidence for an association rule?",
+      "options": [
+        "Conditional probability of consequent given antecedent",
+        "Fraction containing antecedent and consequent",
+        "Support of antecedent",
+        "A lift threshold"
+      ],
+      "answer": "Conditional probability of consequent given antecedent"
+    },
+    {
+      "number": 91,
+      "difficulty": "hard",
+      "question": "What is lift?",
+      "options": [
+        "Rule strength relative to independent occurrence",
+        "Rule length",
+        "Support only",
+        "Precision"
+      ],
+      "answer": "Rule strength relative to independent occurrence"
+    },
+    {
+      "number": 92,
+      "difficulty": "hard",
+      "question": "What is anomaly detection?",
+      "options": [
+        "Identifying observations inconsistent with normal patterns",
+        "Assigning fixed labels",
+        "Aggregation",
+        "ETL"
+      ],
+      "answer": "Identifying observations inconsistent with normal patterns"
+    },
+    {
+      "number": 93,
+      "difficulty": "hard",
+      "question": "What is a decision tree?",
+      "options": [
+        "Rule-like hierarchical model splitting attributes",
+        "Only a flat table",
+        "An association list",
+        "A clustering index"
+      ],
+      "answer": "Rule-like hierarchical model splitting attributes"
+    },
+    {
+      "number": 94,
+      "difficulty": "hard",
+      "question": "What is Naive Bayes?",
+      "options": [
+        "Probabilistic classifier using Bayes with feature independence assumption",
+        "A clustering method",
+        "An OLAP cube",
+        "A database index"
+      ],
+      "answer": "Probabilistic classifier using Bayes with feature independence assumption"
+    },
+    {
+      "number": 95,
+      "difficulty": "hard",
+      "question": "What is k-means?",
+      "options": [
+        "Partitioning data into k clusters by nearest centroids",
+        "Classification with fixed labels",
+        "Association mining",
+        "Linear regression"
+      ],
+      "answer": "Partitioning data into k clusters by nearest centroids"
+    },
+    {
+      "number": 96,
+      "difficulty": "hard",
+      "question": "What is k-nearest neighbors?",
+      "options": [
+        "Classifying or estimating using nearby training instances",
+        "Partitioning centroids",
+        "Rule extraction",
+        "Dimensionality reduction"
+      ],
+      "answer": "Classifying or estimating using nearby training instances"
+    },
+    {
+      "number": 97,
+      "difficulty": "hard",
+      "question": "What is principal component analysis?",
+      "options": [
+        "Linear dimensionality reduction preserving variance",
+        "A clustering method",
+        "An association rule",
+        "ETL"
+      ],
+      "answer": "Linear dimensionality reduction preserving variance"
+    },
+    {
+      "number": 98,
+      "difficulty": "hard",
+      "question": "What is overfitting?",
+      "options": [
+        "Model captures training noise and performs poorly on unseen data",
+        "Model has perfect generalization",
+        "Insufficient features",
+        "Only data leakage"
+      ],
+      "answer": "Model captures training noise and performs poorly on unseen data"
+    },
+    {
+      "number": 99,
+      "difficulty": "hard",
+      "question": "What is cross-validation?",
+      "options": [
+        "Repeatedly training and testing on partitioned data",
+        "One final test only",
+        "Schema validation",
+        "Data compression"
+      ],
+      "answer": "Repeatedly training and testing on partitioned data"
+    },
+    {
+      "number": 100,
+      "difficulty": "hard",
+      "question": "What is model accuracy?",
+      "options": [
+        "Fraction of predictions matching reference labels",
+        "Only training loss",
+        "A data warehouse measure",
+        "A cluster count"
+      ],
+      "answer": "Fraction of predictions matching reference labels"
+    }
+  ]
+}

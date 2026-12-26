@@ -1,0 +1,610 @@
+{
+  "topic": "C++ Inheritance",
+  "total_questions": 50,
+  "distribution": {
+    "medium": 25,
+    "hard": 25
+  },
+  "questions": [
+    {
+      "number": 1,
+      "difficulty": "medium",
+      "question": "A derived class object is copied into a base object. Which C++ phenomenon can occur?",
+      "options": [
+        "Object slicing",
+        "ADL",
+        "Vtable corruption",
+        "Most vexing parse"
+      ],
+      "answer": "Object slicing"
+    },
+    {
+      "number": 2,
+      "difficulty": "medium",
+      "question": "Which cast performs a compile-time check for polymorphic pointer conversions?",
+      "options": [
+        "dynamic_cast",
+        "reinterpret_cast",
+        "const_cast",
+        "C-style cast"
+      ],
+      "answer": "dynamic_cast"
+    },
+    {
+      "number": 3,
+      "difficulty": "medium",
+      "question": "Which cast is appropriate for a reversible conversion with no type safety in a polymorphic hierarchy?",
+      "options": [
+        "Not safe; use a checked polymorphic cast",
+        "reinterpret_cast",
+        "C-style cast",
+        "const_cast"
+      ],
+      "answer": "Not safe; use a checked polymorphic cast"
+    },
+    {
+      "number": 4,
+      "difficulty": "medium",
+      "question": "What is required to make a C++ base class polymorphic?",
+      "options": [
+        "A virtual member function",
+        "A protected constructor",
+        "Pure virtual inheritance",
+        "A friend declaration"
+      ],
+      "answer": "A virtual member function"
+    },
+    {
+      "number": 5,
+      "difficulty": "medium",
+      "question": "Which virtual base mechanism eliminates duplicate subobjects in diamond inheritance?",
+      "options": [
+        "virtual public inheritance",
+        "private inheritance",
+        "Multiple interface inheritance",
+        "CRTP"
+      ],
+      "answer": "virtual public inheritance"
+    },
+    {
+      "number": 6,
+      "difficulty": "medium",
+      "question": "What is the primary purpose of a virtual destructor in a polymorphic base?",
+      "options": [
+        "Ensure derived destruction through a base pointer",
+        "Prevent object slicing",
+        "Enable RTTI",
+        "Make a class abstract"
+      ],
+      "answer": "Ensure derived destruction through a base pointer"
+    },
+    {
+      "number": 7,
+      "difficulty": "medium",
+      "question": "Which keyword prevents further overriding of a virtual function?",
+      "options": [
+        "final",
+        "override",
+        "sealed",
+        "const"
+      ],
+      "answer": "final"
+    },
+    {
+      "number": 8,
+      "difficulty": "medium",
+      "question": "Which keyword documents that a function replaces a virtual base function?",
+      "options": [
+        "override",
+        "final",
+        "explicit",
+        "mutable"
+      ],
+      "answer": "override"
+    },
+    {
+      "number": 9,
+      "difficulty": "medium",
+      "question": "What happens if a virtual function is declared pure?",
+      "options": [
+        "It makes the class abstract until implemented",
+        "It removes dynamic dispatch",
+        "It disables inheritance",
+        "It makes the function inline"
+      ],
+      "answer": "It makes the class abstract until implemented"
+    },
+    {
+      "number": 10,
+      "difficulty": "medium",
+      "question": "How can a derived class explicitly call a pure virtual function implementation?",
+      "options": [
+        "Qualified call such as Base::fn()",
+        "Only via a friend",
+        "Through RTTI",
+        "It cannot be called"
+      ],
+      "answer": "Qualified call such as Base::fn()"
+    },
+    {
+      "number": 11,
+      "difficulty": "medium",
+      "question": "When is protected inheritance usually appropriate?",
+      "options": [
+        "For implementation reuse hidden from clients",
+        "For public is-a relationships",
+        "For copying base subobjects",
+        "For unrestricted access"
+      ],
+      "answer": "For implementation reuse hidden from clients"
+    },
+    {
+      "number": 12,
+      "difficulty": "medium",
+      "question": "Which inheritance access setting keeps public base members accessible only as protected in a derived public class?",
+      "options": [
+        "protected inheritance",
+        "private inheritance",
+        "virtual inheritance",
+        "Multiple inheritance"
+      ],
+      "answer": "protected inheritance"
+    },
+    {
+      "number": 13,
+      "difficulty": "medium",
+      "question": "What is the C++ term for a conversion that an implicit constructor or conversion operator can perform?",
+      "options": [
+        "User-defined conversion",
+        "Object slicing",
+        "ADL",
+        "Template deduction"
+      ],
+      "answer": "User-defined conversion"
+    },
+    {
+      "number": 14,
+      "difficulty": "medium",
+      "question": "Which constructor is an implicit conversion constructor in C++11?",
+      "options": [
+        "A constructor callable with one argument and not explicit",
+        "Every copy constructor",
+        "Every constructor with const",
+        "Any constructor in a class"
+      ],
+      "answer": "A constructor callable with one argument and not explicit"
+    },
+    {
+      "number": 15,
+      "difficulty": "medium",
+      "question": "What is an abstract base class?",
+      "options": [
+        "A class containing at least one pure virtual function",
+        "A class with only private members",
+        "A class without fields",
+        "A templated class"
+      ],
+      "answer": "A class containing at least one pure virtual function"
+    },
+    {
+      "number": 16,
+      "difficulty": "medium",
+      "question": "Which condition makes a virtual call dispatch to the derived implementation?",
+      "options": [
+        "The object is most-derived and the call resolves through virtual dispatch",
+        "The derived function is static",
+        "The base pointer is const",
+        "The call is outside a member"
+      ],
+      "answer": "The object is most-derived and the call resolves through virtual dispatch"
+    },
+    {
+      "number": 17,
+      "difficulty": "medium",
+      "question": "What extra cost can virtual dispatch introduce?",
+      "options": [
+        "Indirect call overhead and reduced inline opportunities",
+        "Automatic garbage collection",
+        "Mandatory heap allocation",
+        "Copy-on-write semantics"
+      ],
+      "answer": "Indirect call overhead and reduced inline opportunities"
+    },
+    {
+      "number": 18,
+      "difficulty": "medium",
+      "question": "What does RTTI provide?",
+      "options": [
+        "Runtime type identification",
+        "Automatic memory reclamation",
+        "Virtual table creation",
+        "Exception unwinding"
+      ],
+      "answer": "Runtime type identification"
+    },
+    {
+      "number": 19,
+      "difficulty": "medium",
+      "question": "Which operator obtains runtime type information for polymorphic expressions?",
+      "options": [
+        "typeid",
+        "typeof",
+        "decltype",
+        "sizeof"
+      ],
+      "answer": "typeid"
+    },
+    {
+      "number": 20,
+      "difficulty": "medium",
+      "question": "What is a covariant return type for overridden functions?",
+      "options": [
+        "Derived pointer/reference return instead of base",
+        "A larger integer return",
+        "A const-only parameter",
+        "A noexcept return"
+      ],
+      "answer": "Derived pointer/reference return instead of base"
+    },
+    {
+      "number": 21,
+      "difficulty": "medium",
+      "question": "Which access is required for a derived override of a virtual function?",
+      "options": [
+        "It can maintain or broaden base visibility",
+        "It must reduce visibility",
+        "It must be private",
+        "It must be protected"
+      ],
+      "answer": "It can maintain or broaden base visibility"
+    },
+    {
+      "number": 22,
+      "difficulty": "medium",
+      "question": "Can a virtual function have a default argument supplied dynamically?",
+      "options": [
+        "No; default arguments use static type",
+        "Yes; dynamically from most-derived",
+        "Only for constructors",
+        "Only in C++23"
+      ],
+      "answer": "No; default arguments use static type"
+    },
+    {
+      "number": 23,
+      "difficulty": "medium",
+      "question": "What is name hiding in inheritance?",
+      "options": [
+        "A derived member same name hides base overload set",
+        "A private member is copied",
+        "A virtual table entry is removed",
+        "An object is stack allocated"
+      ],
+      "answer": "A derived member same name hides base overload set"
+    },
+    {
+      "number": 24,
+      "difficulty": "medium",
+      "question": "How can derived code expose hidden base overloads?",
+      "options": [
+        "using Base::name;",
+        "delete Base",
+        "reinterpret_cast",
+        "virtual inheritance"
+      ],
+      "answer": "using Base::name;"
+    },
+    {
+      "number": 25,
+      "difficulty": "medium",
+      "question": "What problem can non-virtual public inheritance of a mutable type create?",
+      "options": [
+        "Liskov substitution and invariants may fail",
+        "Automatic name mangling",
+        "A compile-only warning",
+        "Stack overflow"
+      ],
+      "answer": "Liskov substitution and invariants may fail"
+    },
+    {
+      "number": 26,
+      "difficulty": "hard",
+      "question": "Which pattern composes behavior instead of deep inheritance?",
+      "options": [
+        "Strategy or composition",
+        "Diamond inheritance",
+        "Private multiple inheritance",
+        "Object slicing"
+      ],
+      "answer": "Strategy or composition"
+    },
+    {
+      "number": 27,
+      "difficulty": "hard",
+      "question": "What is CRTP primarily used for?",
+      "options": [
+        "Static polymorphism and mixins",
+        "Runtime RTTI",
+        "Virtual inheritance",
+        "Garbage collection"
+      ],
+      "answer": "Static polymorphism and mixins"
+    },
+    {
+      "number": 28,
+      "difficulty": "hard",
+      "question": "What is the Curiously Recurring Template Pattern?",
+      "options": [
+        "A template parameterized by derived class",
+        "A recursive inheritance from Object",
+        "A virtual base with a factory",
+        "A macro technique"
+      ],
+      "answer": "A template parameterized by derived class"
+    },
+    {
+      "number": 29,
+      "difficulty": "hard",
+      "question": "What is a virtual base subobject?",
+      "options": [
+        "One shared instance of a repeated virtual base",
+        "A heap-only base",
+        "An abstract derived object",
+        "A static data member"
+      ],
+      "answer": "One shared instance of a repeated virtual base"
+    },
+    {
+      "number": 30,
+      "difficulty": "hard",
+      "question": "Which inheritance is the likely cause of ambiguous data in a diamond?",
+      "options": [
+        "Non-virtual repeated base subobjects",
+        "Private data members",
+        "A virtual destructor",
+        "A final override"
+      ],
+      "answer": "Non-virtual repeated base subobjects"
+    },
+    {
+      "number": 31,
+      "difficulty": "hard",
+      "question": "What does a pure virtual destructor require?",
+      "options": [
+        "An out-of-class definition to support destruction",
+        "No derived destructor",
+        "Automatic deletion",
+        "A deleted copy constructor"
+      ],
+      "answer": "An out-of-class definition to support destruction"
+    },
+    {
+      "number": 32,
+      "difficulty": "hard",
+      "question": "Which relationship is modeled by public inheritance?",
+      "options": [
+        "Is-a with substitutability",
+        "Has-a",
+        "Uses-a",
+        "Contains-a"
+      ],
+      "answer": "Is-a with substitutability"
+    },
+    {
+      "number": 33,
+      "difficulty": "hard",
+      "question": "Which relationship is commonly modeled with composition?",
+      "options": [
+        "Has-a or uses-a",
+        "Is-a",
+        "Specialization by name",
+        "Virtual base"
+      ],
+      "answer": "Has-a or uses-a"
+    },
+    {
+      "number": 34,
+      "difficulty": "hard",
+      "question": "What is private inheritance commonly used for?",
+      "options": [
+        "Implementation detail reuse",
+        "Public is-a",
+        "Interface implementation",
+        "RTTI"
+      ],
+      "answer": "Implementation detail reuse"
+    },
+    {
+      "number": 35,
+      "difficulty": "hard",
+      "question": "What does an override add to a virtual call?",
+      "options": [
+        "A derived implementation for dynamic dispatch",
+        "Always a new overload set",
+        "A new base subobject",
+        "Automatic conversion"
+      ],
+      "answer": "A derived implementation for dynamic dispatch"
+    },
+    {
+      "number": 36,
+      "difficulty": "hard",
+      "question": "Which technique preserves polymorphism without heap object creation?",
+      "options": [
+        "Reference/pointer to polymorphic object",
+        "Copy into base",
+        "Static_cast to base",
+        "Storing by base value"
+      ],
+      "answer": "Reference/pointer to polymorphic object"
+    },
+    {
+      "number": 37,
+      "difficulty": "hard",
+      "question": "What is a most-derived object?",
+      "options": [
+        "The complete object at the bottom of inheritance",
+        "A temporary base",
+        "Any abstract object",
+        "A virtual table"
+      ],
+      "answer": "The complete object at the bottom of inheritance"
+    },
+    {
+      "number": 38,
+      "difficulty": "hard",
+      "question": "Why can virtual calls in a constructor dispatch unexpectedly?",
+      "options": [
+        "Derived parts are not constructed; dispatch is during construction",
+        "C++ forbids constructors",
+        "RTTI is disabled",
+        "vptr is removed"
+      ],
+      "answer": "Derived parts are not constructed; dispatch is during construction"
+    },
+    {
+      "number": 39,
+      "difficulty": "hard",
+      "question": "Why can virtual calls in a destructor be surprising?",
+      "options": [
+        "Derived parts are destroyed before base destructor",
+        "They always call derived final",
+        "Destructors are static",
+        "No vtable exists"
+      ],
+      "answer": "Derived parts are destroyed before base destructor"
+    },
+    {
+      "number": 40,
+      "difficulty": "hard",
+      "question": "Which rule is essential for polymorphic use of C++ classes?",
+      "options": [
+        "Constructors/destructors and copy semantics must preserve identity",
+        "Every field must be public",
+        "All methods must be virtual",
+        "No inheritance may be used"
+      ],
+      "answer": "Constructors/destructors and copy semantics must preserve identity"
+    },
+    {
+      "number": 41,
+      "difficulty": "hard",
+      "question": "What can happen with a non-virtual copy in polymorphic hierarchy?",
+      "options": [
+        "Slicing and loss of derived state",
+        "Automatic RTTI",
+        "Virtual dispatch becomes faster",
+        "Memory is shared"
+      ],
+      "answer": "Slicing and loss of derived state"
+    },
+    {
+      "number": 42,
+      "difficulty": "hard",
+      "question": "Which smart pointer ownership is appropriate for singly owned polymorphic objects?",
+      "options": [
+        "unique_ptr<Base>",
+        "raw Base value",
+        "shared_ptr<T*>",
+        "auto_ptr<void>"
+      ],
+      "answer": "unique_ptr<Base>"
+    },
+    {
+      "number": 43,
+      "difficulty": "hard",
+      "question": "Which pointer can express shared ownership of polymorphic objects?",
+      "options": [
+        "shared_ptr<Base>",
+        "unique_ptr<Base>&",
+        "Base*",
+        "weak_ptr<Base>&"
+      ],
+      "answer": "shared_ptr<Base>"
+    },
+    {
+      "number": 44,
+      "difficulty": "hard",
+      "question": "What does weak_ptr avoid in a shared_ptr cycle?",
+      "options": [
+        "Ownership cycle that keeps objects alive",
+        "Virtual dispatch",
+        "Dynamic_cast",
+        "Object destruction"
+      ],
+      "answer": "Ownership cycle that keeps objects alive"
+    },
+    {
+      "number": 45,
+      "difficulty": "hard",
+      "question": "Which type is useful for observing shared objects without ownership?",
+      "options": [
+        "weak_ptr",
+        "unique_ptr",
+        "raw_ptr",
+        "auto_ptr"
+      ],
+      "answer": "weak_ptr"
+    },
+    {
+      "number": 46,
+      "difficulty": "hard",
+      "question": "What is ADL?",
+      "options": [
+        "Argument-dependent lookup for associated namespaces",
+        "Automatic destructor lookup",
+        "Array data layout",
+        "Abstract data lifetime"
+      ],
+      "answer": "Argument-dependent lookup for associated namespaces"
+    },
+    {
+      "number": 47,
+      "difficulty": "hard",
+      "question": "What is a vtable?",
+      "options": [
+        "A per-class table used for virtual dispatch",
+        "A stack frame",
+        "A namespace map",
+        "A template instantiation"
+      ],
+      "answer": "A per-class table used for virtual dispatch"
+    },
+    {
+      "number": 48,
+      "difficulty": "hard",
+      "question": "What is a vptr?",
+      "options": [
+        "A per-object pointer to virtual dispatch table",
+        "A global function pointer",
+        "A weak reference",
+        "A RTTI tag"
+      ],
+      "answer": "A per-object pointer to virtual dispatch table"
+    },
+    {
+      "number": 49,
+      "difficulty": "hard",
+      "question": "How should polymorphic base copy operations usually be handled?",
+      "options": [
+        "Delete or define them carefully; prefer virtual cloning",
+        "Copy slices freely",
+        "Always make protected",
+        "Use memcpy"
+      ],
+      "answer": "Delete or define them carefully; prefer virtual cloning"
+    },
+    {
+      "number": 50,
+      "difficulty": "hard",
+      "question": "Which pattern creates a derived clone through a virtual base function?",
+      "options": [
+        "Virtual constructor/clone pattern",
+        "Pimpl",
+        "Singleton",
+        "Flyweight"
+      ],
+      "answer": "Virtual constructor/clone pattern"
+    }
+  ]
+}

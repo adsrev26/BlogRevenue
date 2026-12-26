@@ -1,0 +1,53 @@
+import React from 'react'
+import { Link } from 'react-router-dom'
+import { SiteHeader } from '../App'
+
+export const books = [
+  { title: 'Modern C++ Field Guide', category: 'Programming', subtitle: 'Practical language concepts, patterns, and interview preparation.', file: 'https://cdn.jsdelivr.net/gh/adsrev26/warehouse@main/ebooks/C%2B%2B.pdf', accent: '#ef7d55' },
+  { title: 'Learn Python for Machine learning', category: 'Artifical Inteligence', subtitle: 'Essential Python programming for data science, algorithms, and AI.', file: 'https://www.nrigroupindia.com/e-book/Introduction%20to%20Machine%20Learning%20with%20Python%20(%20PDFDrive.com%20)-min.pdf', accent: '#6d79dc' },
+  { title: 'Data Warehousing & Mining', category: 'Data', subtitle: 'A concise guide to warehouse architecture and analytical mining.', file: 'https://dl.ebooksworld.ir/motoman/Cambridge.University.Press.Data.Mining.and.Data.Warehousing.www.EBooksWorld.ir.pdf', accent: '#26a477' },
+  { title: 'Eloquent JavaScript', category: 'JavaScript', subtitle: 'A modern introduction to JavaScript, algorithms, and the browser environment.', file: 'https://eloquentjavascript.net/Eloquent_JavaScript.pdf', accent: '#f2b544' },
+  { title: 'Dive into Deep Learning', category: 'Artificial Intelligence', subtitle: 'Interactive deep-learning concepts, code examples, and practical applications.', file: 'https://d2l.ai/d2l-en.pdf', accent: '#7c5cff' },
+  { title: 'Structure and Interpretation of Computer Programs', category: 'Computer Science', subtitle: 'A foundational exploration of programming, abstraction, and computation.', file: 'https://web.mit.edu/alexmv/6.037/sicp.pdf', accent: '#d45d79' },
+  { title: 'Operating Systems: Three Easy Pieces', category: 'Operating Systems', subtitle: 'Clear explanations of virtualization, concurrency, persistence, and OS design.', file: 'https://pages.cs.wisc.edu/~remzi/OSTEP/', accent: '#2f80ed' },
+  { title: 'Open Data Structures', category: 'Data Structures', subtitle: 'An open textbook covering arrays, lists, trees, graphs, hashing, and more.', file: 'https://opendatastructures.org/ods-python.pdf', accent: '#16a085' },
+  { title: 'Crypto 101', category: 'Cybersecurity', subtitle: 'An introduction to applied cryptography, protocols, and security principles.', file: 'https://www.crypto101.io/crypto101.pdf', accent: '#3f51b5' },
+]
+
+export default function EbooksPage() {
+  React.useEffect(() => { document.title = 'E-books | ADS REVENUE' }, [])
+  return (
+    <div className="inner-page ebooks-page">
+      <SiteHeader dark />
+      <main>
+        <section className="inner-hero">
+          <p>Digital library</p>
+          <h1>E-books for practical learners.</h1>
+          <span>Short, focused reference guides for study and daily practice.</span>
+        </section>
+        <section className="book-grid" aria-label="E-books">
+          {books.map((book) => (
+            <Link
+                  to={`/downloading?book=${encodeURIComponent(book.title)}`}
+                  state={{ book }}
+            >
+            <article className="book-card" key={book.title}>
+              <div className="book-cover" style={{ '--book-accent': book.accent }}>
+                <div className="book-placeholder">BOOK IMAGE</div>
+                <span>{book.category}</span>
+                <h2>{book.title}</h2>
+              </div>
+              <div className="book-info">
+                <p>{book.subtitle}</p>
+                  <span style={{color:'white',padding:'10px',background:'#0270ff',borderRadius:'5px'}}>
+                    Download Pdf
+                  </span>   
+              </div>
+            </article>
+            </Link>
+          ))}
+        </section>
+      </main>
+    </div>
+  )
+}
