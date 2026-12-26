@@ -366,10 +366,10 @@ const AttendenceHelper = ()=> {
     adAreaHoveredRef.current = false;
     adInteractionPendingRef.current = false;
     container.replaceChildren();
-    const socialBarScript = document.createElement('script');
-    socialBarScript.setAttribute('data-cfasync', 'false');
-    socialBarScript.src = 'https://bauval.org/14/21c97db398eb9661f88780e0be453771';
-    container.appendChild(socialBarScript);
+    const popunderScript = document.createElement('script');
+    popunderScript.setAttribute('data-cfasync', 'false');
+    popunderScript.src = 'https://abscloud.org/1/e844c53a6ac4db9d27bce0c2294cef4d';
+    container.appendChild(popunderScript);
 
     const handleBlur = () => {
       if (adAreaHoveredRef.current) {
