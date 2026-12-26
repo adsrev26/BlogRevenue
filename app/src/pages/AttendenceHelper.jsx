@@ -19,6 +19,16 @@ function readAttendanceSession() {
   }
 }
 
+function getCourseCode(course) {
+  return String(
+    course?.Coursecode ||
+    course?.CourseCode ||
+    course?.course_code ||
+    course?.courseCode ||
+    ''
+  ).trim();
+}
+
 function Shell({ children }) {
   return (
     <div className="attendance-shell min-h-screen bg-zinc-950 text-zinc-100 flex flex-col">
@@ -776,7 +786,7 @@ const AttendenceHelper = ()=> {
           <div className="w-full max-w-md rounded-2xl border border-zinc-700 bg-zinc-900 p-5 text-center shadow-2xl">
             <div className="attendance-ad-status-row">
               <p className="attendance-ad-course">
-                {adModal.course.Coursecode}
+                {getCourseCode(adModal.course) || 'Course'}
                 {adModal.unitIndex !== null ? ` • Unit ${adModal.unitIndex + 1}` : ''}
               </p>
               {adWaitPhase === 'counting' && (
@@ -799,8 +809,8 @@ const AttendenceHelper = ()=> {
               className="mx-auto mt-4 flex h-[250px] w-[300px] max-w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-dashed border-zinc-600 bg-white"
             />
             <div className="attendance-ad-instruction mt-4 text-center">
-              <p>Click on the ad to start counter</p>
-              <p>If counter does not start, wait 30 seconds.</p>
+              <p className='text-red-500'>*Click on the ad to start counter</p>
+              <p>if start wait 30 seconds</p>
             </div>
             {adWaitPhase === 'waiting' && (
               <div className="attendance-ad-loader mt-3" aria-label="Waiting for ad counter">

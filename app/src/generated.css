@@ -860,6 +860,9 @@
   .text-indigo-400 {
     color: var(--color-indigo-400);
   }
+  .text-red-500 {
+    color: var(--color-red-500);
+  }
   .text-rose-400 {
     color: var(--color-rose-400);
   }
@@ -2577,11 +2580,18 @@ a {
 }
 .attendance-ad-course {
   margin: 0;
-  color: #ffffff;
+  color: #ffffff !important;
   font-size: 18px;
   font-weight: 800;
   letter-spacing: 0.01em;
   text-align: center;
+  visibility: visible;
+  display: block;
+  opacity: 1;
+  min-height: 22px;
+  line-height: 22px;
+  position: relative;
+  z-index: 2;
 }
 .attendance-ad-counter {
   display: grid;
