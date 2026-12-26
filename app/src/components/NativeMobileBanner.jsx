@@ -5,22 +5,10 @@ const NATIVE_CONTAINER_ID = 'container-290a74b18d3a038ad764721c149fb608'
 
 export default function NativeMobileBanner({ className = '' }) {
   const mountRef = React.useRef(null)
-  const [suppressed, setSuppressed] = React.useState(false)
-
-  React.useEffect(() => {
-    const suppress = () => setSuppressed(true)
-    const restore = () => setSuppressed(false)
-    window.addEventListener('attendance-ad-popup-open', suppress)
-    window.addEventListener('attendance-ad-popup-close', restore)
-    return () => {
-      window.removeEventListener('attendance-ad-popup-open', suppress)
-      window.removeEventListener('attendance-ad-popup-close', restore)
-    }
-  }, [])
 
   React.useEffect(() => {
     const mount = mountRef.current
-    if (!mount || suppressed) return undefined
+    if (!mount) return undefined
 
     const script = document.createElement('script')
     script.async = true
@@ -36,7 +24,7 @@ export default function NativeMobileBanner({ className = '' }) {
       script.remove()
       container.remove()
     }
-  }, [suppressed])
+  }, [])
 
   return (
     <div className={`native-banner ${className}`} aria-label="Advertisement">

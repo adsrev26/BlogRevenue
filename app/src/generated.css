@@ -2684,6 +2684,8 @@ a {
   justify-content: center;
   align-items: center;
   padding: 12px;
+  position: relative;
+  z-index: 5;
 }
 .native-mobile-banner-mount, .native-mobile-banner-mount > div {
   width: 100%;
