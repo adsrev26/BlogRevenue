@@ -9,7 +9,7 @@ const subjects = [
 
 export default function McqHome() {
   React.useEffect(() => {
-    document.title = 'MCQ Practice | C++, Warehousing & Networking'
+    document.title = 'C++, Networking & Warehousing MCQs'
 
     let description = document.querySelector('meta[name="description"]')
     if (!description) {
@@ -19,7 +19,7 @@ export default function McqHome() {
     }
     description.setAttribute(
       'content',
-      'Practice C++, Data Warehousing and Networking MCQs, submit answers, and view your score.',
+      'Practise C++, networking, and warehousing MCQs, submit answers, and review your score with question-by-question results.',
     )
 
     let canonical = document.querySelector('link[rel="canonical"]')
@@ -49,9 +49,9 @@ export default function McqHome() {
     <main className="mcq-page">
       <div className="mcq-shell">
         <header className="hero-panel">
-          <p className="eyebrow">Knowledge assessment</p>
+          <p className="eyebrow">Subject practice</p>
           <h1>MCQ Practice Library</h1>
-          <p>Choose a subject, answer the questions, and submit when you are ready to see your score.</p>
+          <p>Choose a subject, answer the questions in manageable sections, and submit to see which topics need another look.</p>
         </header>
         <section className="subject-grid" aria-label="MCQ subjects">
           {subjects.map((subject) => (

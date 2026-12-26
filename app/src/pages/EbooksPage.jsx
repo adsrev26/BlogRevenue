@@ -3,27 +3,32 @@ import { Link } from 'react-router-dom'
 import { SiteHeader } from '../App'
 
 export const books = [
-  { title: 'Modern C++ Field Guide', category: 'Programming', subtitle: 'Practical language concepts, patterns, and interview preparation.', file: 'https://cdn.jsdelivr.net/gh/adsrev26/warehouse@main/ebooks/C%2B%2B.pdf', accent: '#ef7d55' },
-  { title: 'Learn Python for Machine learning', category: 'Artifical Inteligence', subtitle: 'Essential Python programming for data science, algorithms, and AI.', file: 'https://www.nrigroupindia.com/e-book/Introduction%20to%20Machine%20Learning%20with%20Python%20(%20PDFDrive.com%20)-min.pdf', accent: '#6d79dc' },
-  { title: 'Data Warehousing & Mining', category: 'Data', subtitle: 'A concise guide to warehouse architecture and analytical mining.', file: 'https://dl.ebooksworld.ir/motoman/Cambridge.University.Press.Data.Mining.and.Data.Warehousing.www.EBooksWorld.ir.pdf', accent: '#26a477' },
-  { title: 'Eloquent JavaScript', category: 'JavaScript', subtitle: 'A modern introduction to JavaScript, algorithms, and the browser environment.', file: 'https://eloquentjavascript.net/Eloquent_JavaScript.pdf', accent: '#f2b544' },
-  { title: 'Dive into Deep Learning', category: 'Artificial Intelligence', subtitle: 'Interactive deep-learning concepts, code examples, and practical applications.', file: 'https://d2l.ai/d2l-en.pdf', accent: '#7c5cff' },
-  { title: 'Structure and Interpretation of Computer Programs', category: 'Computer Science', subtitle: 'A foundational exploration of programming, abstraction, and computation.', file: 'https://web.mit.edu/alexmv/6.037/sicp.pdf', accent: '#d45d79' },
-  { title: 'Operating Systems: Three Easy Pieces', category: 'Operating Systems', subtitle: 'Clear explanations of virtualization, concurrency, persistence, and OS design.', file: 'https://pages.cs.wisc.edu/~remzi/OSTEP/', accent: '#2f80ed' },
-  { title: 'Open Data Structures', category: 'Data Structures', subtitle: 'An open textbook covering arrays, lists, trees, graphs, hashing, and more.', file: 'https://opendatastructures.org/ods-python.pdf', accent: '#16a085' },
-  { title: 'Crypto 101', category: 'Cybersecurity', subtitle: 'An introduction to applied cryptography, protocols, and security principles.', file: 'https://www.crypto101.io/crypto101.pdf', accent: '#3f51b5' },
+  { title: 'Modern C++ Field Guide', category: 'Programming', subtitle: 'Notes and examples for revisiting C++ language concepts and common patterns.', file: 'https://cdn.jsdelivr.net/gh/adsrev26/warehouse@main/ebooks/C%2B%2B.pdf', accent: '#ef7d55' },
+  { title: 'Learn Python for Machine learning', category: 'Artificial Intelligence', subtitle: 'An introductory text for Python, data work, algorithms, and machine learning.', file: 'https://www.nrigroupindia.com/e-book/Introduction%20to%20Machine%20Learning%20with%20Python%20(%20PDFDrive.com%20)-min.pdf', accent: '#6d79dc' },
+  { title: 'Data Warehousing & Mining', category: 'Data', subtitle: 'A reference on warehouse design, analytical data models, and mining methods.', file: 'https://dl.ebooksworld.ir/motoman/Cambridge.University.Press.Data.Mining.and.Data.Warehousing.www.EBooksWorld.ir.pdf', accent: '#26a477' },
+  { title: 'Eloquent JavaScript', category: 'JavaScript', subtitle: 'A programming book covering JavaScript, algorithms, and browser development.', file: 'https://eloquentjavascript.net/Eloquent_JavaScript.pdf', accent: '#f2b544' },
+  { title: 'Dive into Deep Learning', category: 'Artificial Intelligence', subtitle: 'Interactive lessons on neural networks and practical deep-learning code.', file: 'https://d2l.ai/d2l-en.pdf', accent: '#7c5cff' },
+  { title: 'Structure and Interpretation of Computer Programs', category: 'Computer Science', subtitle: 'A foundational computer science text built around abstraction and computation.', file: 'https://web.mit.edu/alexmv/6.037/sicp.pdf', accent: '#d45d79' },
+  { title: 'Operating Systems: Three Easy Pieces', category: 'Operating Systems', subtitle: 'A readable introduction to virtualization, concurrency, and persistent storage.', file: 'https://pages.cs.wisc.edu/~remzi/OSTEP/', accent: '#2f80ed' },
+  { title: 'Open Data Structures', category: 'Data Structures', subtitle: 'An open text covering common structures, algorithms, and implementation choices.', file: 'https://opendatastructures.org/ods-python.pdf', accent: '#16a085' },
+  { title: 'Crypto 101', category: 'Cybersecurity', subtitle: 'An introduction to cryptographic building blocks and practical security concepts.', file: 'https://www.crypto101.io/crypto101.pdf', accent: '#3f51b5' },
 ]
 
 export default function EbooksPage() {
-  React.useEffect(() => { document.title = 'E-books | ADS REVENUE' }, [])
+  React.useEffect(() => {
+    document.title = 'Programming & Tech E-books Library'
+    const meta = document.querySelector('meta[name="description"]') || document.head.appendChild(document.createElement('meta'))
+    meta.setAttribute('name', 'description')
+    meta.setAttribute('content', 'Browse programming, data, AI, operating systems, and cybersecurity e-books, then open the download page for each resource.')
+  }, [])
   return (
     <div className="inner-page ebooks-page">
       <SiteHeader dark />
       <main>
         <section className="inner-hero">
           <p>Digital library</p>
-          <h1>E-books for practical learners.</h1>
-          <span>Short, focused reference guides for study and daily practice.</span>
+          <h1>Books for subjects you are studying</h1>
+          <span>Browse longer references, open textbooks, and choose material that matches your current topic.</span>
         </section>
         <section className="book-grid" aria-label="E-books">
           {books.map((book) => (

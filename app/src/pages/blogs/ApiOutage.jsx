@@ -6,18 +6,17 @@ const post = posts.find((item) => item.slug === 'api-outage')
 export default function ApiOutage() {
   return (
     <BlogDetail post={post}>
-      <p>The incident had no clean signature. Sometimes API requests timed out; sometimes they succeeded after the client had already given up. Logs in the gateway showed one story, application traces showed another, and a downstream dependency reported healthy. By the time dashboards agreed that something was wrong, individual observations had become almost impossible to compare.</p>
-      <h2>Start with a timeline, not a theory</h2>
-      <p>The team mapped request arrival, gateway routing, application work, downstream calls, retries, and client deadlines. This exposed an important detail: the client timeout could expire before the server’s own timeout, creating duplicate work that looked like extra load.</p>
-      <p>A useful incident timeline includes boundaries. It is not enough to know that latency rose. The team needs to identify where time was spent and when queued work began to interact with other requests.</p>
-      <h2>Separate disappearance from failure</h2>
-      <p>Different layers may call the same request “failed” for different reasons. A client can abandon a slow response, a load balancer can close a connection, and an upstream dependency can continue processing. Correlation identifiers and consistent span timestamps helped the team distinguish retries and abandoned work from actual application errors.</p>
-      <h2>Test one hypothesis at a time</h2>
-      <p>The first theory was connection exhaustion. It was plausible and easy to state, but the measurements did not support it consistently. The next hypothesis connected saturation in a shared pool to the specific timeout pattern. A controlled test reproduced the interaction: after one slow downstream dependency consumed available capacity, unrelated requests began to wait.</p>
-      <h2>Make the fix match the failure</h2>
-      <p>The immediate mitigation reduced unnecessary retries and restored capacity. The durable fix required clearer pool limits, bounded waiting, better isolation, and timeout budgets that agreed across layers. The team also added dashboards for queue time and exhaustion, not just request duration and error count.</p>
-      <h2>The outage nobody could reproduce became a system lesson</h2>
-      <p>Intermittent outages are difficult because production conditions are often combinations of load, timing, topology, and partial degradation. Reproduction should aim to recreate those relationships rather than simply rerun the request. Good tracing and a shared timeline make it possible to find the pattern before the system has already forgotten it.</p>
+      <p>An API can appear to fail without any one log saying exactly why. A client may give up, the gateway may close a connection, and the application may continue processing a request that will no longer be observed. Before selecting a cause, record what each layer means by timeout or failure.</p>
+      <h2>Build a timeline across boundaries</h2>
+      <p>Map request arrival, routing, application work, dependency calls, retries, and client deadlines. Keep clock precision and identifiers consistent enough to compare records. A client and server timeout configured differently can produce duplicate work or an apparently missing result.</p>
+      <h2>Separate abandoned work from application errors</h2>
+      <p>A 499-style client condition in one layer is not the same as a 500 in another. Retries can make the request count higher than the number of users. Tracing should show whether downstream work completed, was cancelled, or was run more than once.</p>
+      <h2>Check capacity and queueing</h2>
+      <p>If latency rises, inspect saturation in the components requests depend on: connection pools, worker pools, queues, databases, and downstream services. A downstream service may report healthy while consuming the pool needed by unrelated calls.</p>
+      <h2>Test the relationship behind the incident</h2>
+      <p>A single request may pass. The production pattern can depend on load, slow dependencies, retries, or uneven routing. Reproduce enough of those relationships to make the failure repeatable, then change one variable at a time.</p>
+      <h2>Fix timeout budgets and cancellation together</h2>
+      <p>Mitigation can reduce retries or restore capacity. A durable fix may require bounded waiting, resource limits, isolation, cancellation propagation, and timeout budgets that agree across layers. Dashboards for queue time and pool exhaustion often explain more than request duration alone.</p>
     </BlogDetail>
   )
 }

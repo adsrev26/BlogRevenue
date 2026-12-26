@@ -6,16 +6,17 @@ const post = posts.find((item) => item.slug === 'passkeys-after-password')
 export default function PasskeysAfterPassword() {
   return (
     <BlogDetail post={post}>
-      <p>Passkeys move authentication away from a shared secret that a person types and toward a cryptographic credential controlled by a device or password manager. The public key remains with the service, while the private key stays protected by the user’s authenticator. That shift can make credential reuse and ordinary password theft less useful to attackers.</p>
-      <h2>Why passkeys resist phishing differently</h2>
-      <p>A passkey is tied to the legitimate relying-party context. A convincing replica cannot simply collect and replay the same string as a password. Depending on the implementation, the browser and operating system help ensure that the credential is used for the intended service and that a local verification, such as a device unlock, is present.</p>
-      <p>No technology is magical. Recovery remains critical, device or account ecosystems can have weaknesses, and users can still approve suspicious prompts. Passkeys should be deployed with careful enrollment, recovery, device-loss, and account-takeover procedures.</p>
-      <h2>What organizations still need to protect</h2>
-      <p>Session tokens remain valuable after authentication, so endpoint security and session handling still matter. Help-desk processes can become the route to account recovery abuse if they are weaker than the login itself. Administrators need clear policies for lost devices, credential migration, account deprovisioning, and cross-device authentication.</p>
-      <h2>Adoption is a transition problem</h2>
-      <p>Users have varied devices, browsers, accessibility needs, and trust in cloud sync. A gradual rollout should explain what changes and provide non-coercive fallback options. Services should test account recovery and support workflows before making passkeys the default rather than assuming that login is the only important journey.</p>
-      <h2>A better passwordless direction</h2>
-      <p>Passkeys remove a large reusable-secret problem, but strong identity is still a system of policies and procedures. The benefit is greatest when organizations combine them with clear recovery, least-privilege access, monitoring, and realistic support for users who lose or replace devices.</p>
+      <p>A passkey uses public-key cryptography instead of asking someone to type and reuse a password. The private credential stays with the device or authenticator, while the relying service keeps public information used to verify a sign-in.</p>
+      <h2>Why it is less attractive to password thieves</h2>
+      <p>A passkey is associated with a relying service and is generally not a reusable text secret. A copied password from another breach should not work as a passkey at the service. A sign-in also normally includes verification through the device, such as a PIN or biometric unlock.</p>
+      <p>This can reduce some phishing risk. It does not remove account security work, and users can still make mistakes around prompts or recovery.</p>
+      <h2>Recovery is part of the login design</h2>
+      <p>People lose phones, replace hardware, and change ecosystems. An organization needs to decide how a user proves ownership of an account after the original authenticator is unavailable. A recovery process that is weaker than sign-in can become the route to account takeover.</p>
+      <p>Support staff should have clear identity checks and escalation procedures. Endpoints, session handling, account deprovisioning, and unusual sign-in events still need attention after authentication succeeds.</p>
+      <h2>Deployment varies for users</h2>
+      <p>Browser support, device access, cloud sync, accessibility, and user trust differ. A rollout should test the main sign-in and recovery journeys with those differences in mind rather than assuming passkeys will solve every adoption problem.</p>
+      <h2>Passkeys are an authenticator, not a complete identity program</h2>
+      <p>They can remove many reused-password risks, but least privilege, monitoring, help-desk controls, and reliable recovery remain necessary. FIDO Alliance describes passkeys and FIDO standards on <a href="https://fidoalliance.org/passkeys/">its passkeys overview</a>.</p>
     </BlogDetail>
   )
 }

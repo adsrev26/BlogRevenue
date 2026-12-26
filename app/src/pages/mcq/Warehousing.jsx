@@ -6,7 +6,7 @@ export default function Warehousing() {
   return (
     <McqSubjectPage
       subject="Data Warehousing and Mining"
-      description="Practice MCQs covering data warehouse architecture, ETL, dimensional modeling, OLAP, data mining, classification, clustering, and evaluation."
+      description="Practise warehousing architecture, dimensional modeling, ETL, OLAP, data mining, classification, clustering, and evaluation concepts."
       datasets={[fundamentals]}
     />
   )

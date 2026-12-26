@@ -27,7 +27,17 @@ export default function Downloading() {
   const [seconds, setSeconds] = React.useState(DOWNLOAD_SECONDS)
 
   React.useEffect(() => {
-    document.title = `Download ${book.title} | ADS REVENUE`
+    document.title = `Download ${book.title} PDF`
+    let meta = document.querySelector('meta[name="description"]')
+    if (!meta) {
+      meta = document.createElement('meta')
+      meta.setAttribute('name', 'description')
+      document.head.appendChild(meta)
+    }
+    meta.setAttribute(
+      'content',
+      `Open the download page for ${book.title}, review the resource details, and download the available PDF after the waiting period.`,
+    )
   }, [book.title])
 
   React.useEffect(() => {
@@ -82,7 +92,7 @@ export default function Downloading() {
           <div className="download-kicker-wrap">
             <span className={`download-kicker ${isReady ? 'ready' : ''}`}>
               <span className="status-dot" aria-hidden="true" />
-              {isReady ? 'Ready to download' : 'Preparing your download'}
+              {isReady ? 'Resource ready' : 'Preparing resource details'}
             </span>
           </div>
 
@@ -125,8 +135,8 @@ export default function Downloading() {
 
           <p className="download-status">
             {isReady
-              ? 'Your file is unlocked and ready. Click below to save your copy.'
-              : 'Please wait while we generate your secure download link.'}
+              ? 'The download control is available. Choose it to open or save the resource.'
+              : 'The download control will become available after the short waiting period.'}
           </p>
 
           <button

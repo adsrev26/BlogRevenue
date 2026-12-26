@@ -51,16 +51,16 @@ function HomePage({
               <div className="absolute inset-0 animate-spin rounded-full border-4 border-transparent border-t-indigo-400 border-r-indigo-400" />
               <div className="h-3 w-3 animate-pulse rounded-full bg-indigo-400 shadow-[0_0_18px_rgba(129,140,248,.9)]" />
             </div>
-            <p className="mt-5 text-sm font-semibold text-white">Connecting to LMS</p>
+            <p className="mt-5 text-sm font-semibold text-white">Checking LMS access</p>
             <p className="mt-1 text-xs leading-5 text-zinc-400">
-              Signing in and loading your courses. Please keep this page open.
+              Signing in and retrieving course details. Keep this page open until the request finishes.
             </p>
           </div>
         </div>
       )}
-      <h1 className="text-2xl font-extrabold text-white text-center">Automate LMS</h1>
+      <h1 className="text-2xl font-extrabold text-white text-center">LMS Attendance Dashboard</h1>
       <p className="mt-2 text-sm text-zinc-400 text-center">
-        Sign in with your LMS User ID and Password to load your courses.
+        Enter your LMS credentials to load the courses and units available to this account.
       </p>
 
       <form onSubmit={onContinue} className="mt-6 space-y-4">
@@ -314,6 +314,20 @@ const AttendenceHelper = ()=> {
   const [unitProgress, setUnitProgress] = useState({});
   const recheckTimerRef = useRef(null);
   const countdownRef = useRef(null);
+
+  useEffect(() => {
+    document.title = 'LMS Attendance Dashboard'
+    let meta = document.querySelector('meta[name="description"]')
+    if (!meta) {
+      meta = document.createElement('meta')
+      meta.setAttribute('name', 'description')
+      document.head.appendChild(meta)
+    }
+    meta.setAttribute(
+      'content',
+      'Sign in to an available LMS account, review course progress and units, and use the attendance dashboard without unrelated resources.',
+    )
+  }, [])
 
   useEffect(() => {
     if (!courses.length) return;

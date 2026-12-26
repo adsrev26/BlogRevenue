@@ -6,18 +6,17 @@ const post = posts.find((item) => item.slug === 'zero-trust-policy')
 export default function ZeroTrustPolicy() {
   return (
     <BlogDetail post={post}>
-      <p>“Zero trust” is often presented as a product, a single security tool, or a promise that every request can be verified perfectly. The more useful idea is a policy approach: location or network membership should not automatically be treated as sufficient proof that a request is safe.</p>
-      <p>It does not mean that trust never exists. People, devices, services, and applications must still receive permissions to perform work. Zero trust asks designers to define those permissions explicitly, verify relevant context, and limit the impact of a compromised identity or component.</p>
-      <h2>What changes in a policy conversation</h2>
-      <p>Traditional models can make an internal network feel like a protected zone. A user who is inside may inherit broad access, while traffic between internal systems receives less scrutiny. Zero trust shifts attention toward the specific resource and request: who or what is asking, whether it is authorized, how healthy the device or workload appears, and what level of risk the action involves.</p>
-      <p>Context still matters. Identity, device posture, application sensitivity, behavior, and policy history can inform each decision. The goal is not to collect every possible signal, but to choose signals that improve authorization decisions without creating unusable friction.</p>
-      <h2>Controls that support the model</h2>
-      <p>Strong identity, phishing-resistant authentication, well-managed endpoints, least-privilege access, segmentation, workload identity, logging, and continuous policy review are more important than a fashionable diagram. They work together: identity tells us who is asking, device controls add context, authorization determines the permitted action, and telemetry helps detect misuse.</p>
-      <h2>Progress is usually incremental</h2>
-      <p>Organizations often begin by inventorying applications and identities, removing obvious excessive access, improving authentication, and defining more precise application policies. Network segmentation or application gateways may follow once teams understand dependencies. A large rewrite can be disruptive and may hide legacy requirements that still need support.</p>
-      <h2>Common misconceptions</h2>
-      <p>Zero trust is not merely a VPN replacement, a guarantee of no breaches, or a system that verifies every packet while ignoring architecture and response. Nor does every request need to be approved by a human. Useful policies automate low-risk checks and escalate or constrain high-risk actions.</p>
-      <p>The real measure is whether security decisions become more explicit and the blast radius becomes smaller when credentials or components are compromised.</p>
+      <p>Zero trust is easiest to misunderstand as a promise that no request can be wrong. In practice, it is a design principle: network location alone should not decide that a request is safe. The subject, resource, action, and context still need to be considered.</p>
+      <h2>The resource, not the perimeter, becomes the reference point</h2>
+      <p>A request for an application should be evaluated against that application’s policies. That may include identity, device state, workload identity, requested action, and whether the account has a normal need for access. A person inside an office is not automatically trusted for every system, and a person working remotely is not automatically suspicious.</p>
+      <h2>Least privilege is usually the durable part</h2>
+      <p>Before adding new checks, identify who has access and whether that access is still needed. Broad administrator roles, shared accounts, stale service credentials, and inherited group membership can undermine otherwise careful architecture.</p>
+      <p>Segmenting a network or adding an application gateway can help, but only where dependencies are understood. Replacing one perimeter with a collection of unexplained exceptions may simply move the problem.</p>
+      <h2>Verify signals that improve decisions</h2>
+      <p>More telemetry does not automatically make authorization better. Teams need to decide which signals are reliable, how stale they become, and what happens when they are unavailable. A device check that blocks all work during a trusted management outage is not necessarily a good control.</p>
+      <h2>Rollout work is mostly ordinary security work</h2>
+      <p>Inventories, identity cleanup, stronger sign-in, application ownership, service accounts, and clear policy review are often the first steps. Some organizations then tighten segmentation or create resource-specific access policies.</p>
+      <p>The useful question is not “Did we buy a zero-trust product?” It is “Can we explain which requests receive access, on what basis, and what happens if a credential or component is compromised?” CISA’s <a href="https://www.cisa.gov/zero-trust-maturity-model">Zero Trust Maturity Model</a> is one public framework teams can use as a starting point.</p>
     </BlogDetail>
   )
 }

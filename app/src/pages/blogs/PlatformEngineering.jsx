@@ -6,15 +6,16 @@ const post = posts.find((item) => item.slug === 'platform-engineering')
 export default function PlatformEngineering() {
   return (
     <BlogDetail post={post}>
-      <p>Platform engineering is sometimes described as “DevOps, renamed.” That gloss misses the idea’s purpose: a platform team treats developer experience as a product, with paved paths, internal support, and feedback loops. It is not simply another operations team, and it is not a mandate that every service use the same tools.</p>
-      <h2>Friction becomes the backlog</h2>
-      <p>Golden paths, templates, deployment workflows, test environments, observability defaults, and policy guardrails can reduce repeated decisions. The platform may not remove every dependency, but it should make the common and safe route easy to discover. Teams can still escape the paved path when requirements are different, with clear ownership and risk trade-offs.</p>
-      <h2>Ownership stays with product teams</h2>
-      <p>A platform team may own shared capabilities, but application teams should still understand their services, incidents, costs, and operational contracts. The goal is not to hide complexity forever; it is to expose complexity when decisions require application knowledge and absorb it when it does not.</p>
-      <h2>Good platforms start with real workflows</h2>
-      <p>Before purchasing a portal or building a self-service catalog, observe how a team creates a service, provisions access, deploys, investigates failures, and retires a system. Measure the work around the work. Internal feedback should reveal whether a new abstraction actually shortens lead time or merely changes which ticket engineers open.</p>
-      <h2>Design for optional adoption</h2>
-      <p>The most useful platforms feel credible because their defaults solve real problems and their interfaces improve over time. If adoption requires policy language instead of demonstrated value, teams will maintain shadow processes. A successful internal platform balances convenience, transparency, guardrails, and a path for user feedback.</p>
+      <p>Platform engineering is about making common software delivery work easier for teams. A platform team may provide templates, deployment workflows, development environments, observability defaults, or policy guardrails. The important part is not the label. It is whether a shared capability solves repeated friction.</p>
+      <h2>Start from the work around the software</h2>
+      <p>Ask teams how they create a service, request access, run tests, deploy, investigate an incident, and retire something. A portal may look useful while the real delay remains in approval queues or incomplete ownership data.</p>
+      <h2>Paved paths need a reasonable exit</h2>
+      <p>A default path can reduce decisions and make routine work safer. But unusual workloads and security boundaries are not always accommodated by it. Teams should know who owns the exception and how their responsibility differs from the standard path.</p>
+      <h2>Shared tooling does not remove application ownership</h2>
+      <p>A platform can provide infrastructure and defaults while application teams remain responsible for service behavior, data, costs, and incident response. Hide complexity only where that knowledge is not needed for the task. Expose it when it affects a decision.</p>
+      <h2>Adoption should come from usefulness</h2>
+      <p>Internal platforms are easier to evaluate when there is a clear before-and-after workflow. Teams should see whether lead time, support requests, or repeated setup work actually improve. A catalog or dashboard is not sufficient evidence.</p>
+      <p>Feedback should reach the people making the platform. If teams keep side processes, find out whether the platform is missing capabilities, creates extra work, or has unclear ownership before adding another policy or tool.</p>
     </BlogDetail>
   )
 }

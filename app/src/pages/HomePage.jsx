@@ -6,7 +6,7 @@ const services = [
   {
     number: '01',
     title: 'MCQ Practice',
-    text: 'Structured subject assessments with instant marking and answer review.',
+    text: 'Work through subject quizzes, check answers, and see where to revise.',
     to: '/mcq',
     tag: 'Assessments',
     icon: (
@@ -18,7 +18,7 @@ const services = [
   {
     number: '02',
     title: 'E-book Library',
-    text: 'Focused guides and reference books available for quick download.',
+    text: 'Find practical books on programming, data, AI, and computer science.',
     to: '/ebooks',
     tag: 'Resources',
     icon: (
@@ -30,7 +30,7 @@ const services = [
   {
     number: '03',
     title: 'Attendance Helper',
-    text: 'Organize course attendance workflows from one simple dashboard.',
+    text: 'Bring LMS course and unit information into one organized dashboard.',
     to: '/attendence',
     tag: 'Automation',
     icon: (
@@ -42,7 +42,7 @@ const services = [
   {
     number: '04',
     title: 'Stories & Insights',
-    text: 'Read practical stories, technology explainers, and cybersecurity updates.',
+    text: 'Read grounded notes on software work, security, and team practices.',
     to: '/blog',
     tag: 'Articles',
     icon: (
@@ -61,7 +61,7 @@ const stats = [
 
 export default function HomePage() {
   React.useEffect(() => {
-    document.title = 'Learning Hub | MCQ Practice, E-books, Attendance & Technology Stories'
+    document.title = 'Learning Resources: MCQs, E-books & Tech Notes'
     let meta = document.querySelector('meta[name="description"]')
     if (!meta) {
       meta = document.createElement('meta')
@@ -70,7 +70,7 @@ export default function HomePage() {
     }
     meta.setAttribute(
       'content',
-      'Practice subject MCQs, download e-books, use attendance tools, and read technology and cybersecurity stories.'
+      'Use subject MCQs, browse e-books, open the LMS attendance dashboard, and read practical technology and security articles.'
     )
     let canonical = document.querySelector('link[rel="canonical"]')
     if (!canonical) {
@@ -95,19 +95,16 @@ export default function HomePage() {
 
           <span className="inline-flex items-center gap-2 rounded-full border border-zinc-800 bg-zinc-900/80 px-3.5 py-1 text-xs font-medium tracking-wide text-zinc-300">
             <span className="h-1.5 w-1.5 rounded-full bg-indigo-400" />
-            Learn. Practice. Build.
+            Study resources in one place
           </span>
 
           <h1 className="mt-7 max-w-3xl text-4xl font-extrabold tracking-tight text-white sm:text-6xl sm:leading-[1.08]">
-            Everything you need to keep moving{' '}
-            <span className="bg-gradient-to-r from-indigo-400 via-sky-300 to-indigo-400 bg-clip-text text-transparent">
-              forward.
-            </span>
+            Study, practise, and find a useful next step
           </h1>
 
           <p className="mt-6 max-w-2xl text-base leading-relaxed text-zinc-400 sm:text-lg">
-            One focused place for assessments, e-books, attendance tools, and useful stories across
-            technology and cybersecurity.
+            This site brings quizzes, reading material, an attendance dashboard, and shorter articles
+            about software and security together. Choose the resource that fits what you are working on.
           </p>
 
           <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
@@ -132,14 +129,14 @@ export default function HomePage() {
           <div className="mb-12 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-400">
-                Our services
+                Resources
               </p>
               <h2 className="mt-2 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                Tools for focused learning
+                Choose what to work through
               </h2>
             </div>
             <p className="max-w-sm text-sm text-zinc-400">
-              Jump straight into the tool you need without clutter or extra setup.
+              Each area is kept separate, so you can move from a quiz to a book or article without sorting through unrelated features.
             </p>
           </div>
 
@@ -184,10 +181,10 @@ export default function HomePage() {
           <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-center">
             <div className="max-w-md">
               <p className="text-xs font-semibold uppercase tracking-[0.2em] text-indigo-400">
-                Built for momentum
+                A practical routine
               </p>
               <h2 className="mt-3 text-2xl font-bold tracking-tight text-white sm:text-3xl">
-                Learn a little. Practice often. Improve steadily.
+                Review a topic, answer questions, and return to weak areas.
               </h2>
             </div>
 
@@ -207,9 +204,9 @@ export default function HomePage() {
         {/* Footer CTA */}
         <footer className="mt-16 flex flex-col items-start justify-between gap-6 border-t border-zinc-800/80 py-10 sm:flex-row sm:items-center">
           <div>
-            <p className="text-base font-semibold text-white">Keep learning.</p>
+            <p className="text-base font-semibold text-white">Start with a subject.</p>
             <p className="mt-1 text-sm text-zinc-400">
-              Choose a resource and take the next useful step.
+              Pick a quiz and review the answers after you submit.
             </p>
           </div>
           <Link

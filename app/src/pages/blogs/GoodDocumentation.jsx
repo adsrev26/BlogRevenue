@@ -6,19 +6,18 @@ const post = posts.find((item) => item.slug === 'good-documentation')
 export default function GoodDocumentation() {
   return (
     <BlogDetail post={post}>
-      <p>A team is not fully scaled by the number of people it hires. It is also scaled by how quickly those people can make reliable decisions with shared context. Documentation becomes valuable when it shortens that loop: a newcomer can understand a subsystem, an operator can follow an incident procedure, and a maintainer can learn why an unusual constraint exists.</p>
-      <p>Documentation is not automatically valuable because it is comprehensive. Long, outdated pages can be less useful than a short accurate entry point. The goal is to reduce uncertainty without creating a second system that nobody trusts or maintains.</p>
-      <h2>Document decisions and workflows</h2>
-      <p>Names and interfaces are often discoverable in code. The reasoning behind a choice is harder to reconstruct. A decision record can explain constraints and alternatives so future maintainers do not mistake a temporary workaround for an intentional architecture. It should be concise enough to read and specific enough to remain useful.</p>
-      <p>Workflows need a similar level of care. A release checklist, support escalation path, backup restore procedure, or incident guide may look like overhead until the moment everyone is under pressure. Clear steps, ownership, prerequisites, and rollback guidance help teams act consistently.</p>
-      <h2>Make the reader’s job the unit of quality</h2>
-      <p>A good page answers who it is for, what they need to accomplish, and what should happen next. A setup guide should distinguish required configuration from optional customization. A system overview should show boundaries and data flow before filling in every implementation detail. Examples should use realistic, safe values.</p>
-      <p>Searchability and navigation matter. If the relevant information exists but nobody can find it, it is effectively missing. Stable headings, clear filenames, breadcrumbs, and a maintained index can be as important as polished prose.</p>
-      <h2>Keep it close and current</h2>
-      <p>The best format depends on the audience, but documentation close to the relevant code or workflow is easier to review as part of a change. Teams can add lightweight checks for critical procedures and assign review ownership instead of assuming one enthusiastic person will maintain every page.</p>
-      <p>Not every detail deserves permanent documentation. Frequently changing implementation details may belong in generated references or tests. Stable concepts, decisions, interfaces, and operational expectations are stronger candidates for durable writing.</p>
-      <h2>The team feature</h2>
-      <p>Good documentation reduces repeated questions and handoff delays, but its larger benefit is confidence. People can act without treating every uncertainty as a meeting or every unusual condition as a personal failure. When it is accurate and visible, documentation becomes part of the team’s reliability system.</p>
+      <p>Documentation earns its place when it helps someone act with less uncertainty. A new engineer might need to find service boundaries. An operator might need to restore a backup. A support person might need to know which version of a process is current. The reader and task should come before page length.</p>
+      <h2>Separate stable decisions from changing detail</h2>
+      <p>Some material is worth writing down: the reason for an architectural choice, the owner of a service, recovery steps, and the assumptions behind a deployment. Implementation detail that changes every release may be better represented in code, tests, or generated references.</p>
+      <p>An architecture decision record does not need to be grand. A short statement of context, the choice, alternatives, and consequences can prevent later teams from treating a temporary compromise as settled design.</p>
+      <h2>Write procedures for the moment they are needed</h2>
+      <p>During an incident or release, people need prerequisites, exact actions, ownership, escalation points, and rollback expectations. Avoid instructions that assume the reader already knows which environment or account to use.</p>
+      <p>Examples should be realistic enough to test but avoid credentials or sensitive data. For destructive steps, say what to verify before continuing. For manual work, state whether the order matters.</p>
+      <h2>Place documents where the work happens</h2>
+      <p>A page can be accurate and still be useless if nobody can find it. Stable titles, a short index, good headings, and links from the related service or workflow matter. Documentation near code is easier to review with code changes, while runbooks may belong in an operational system.</p>
+      <h2>Maintenance needs an owner and a trigger</h2>
+      <p>“Keep it up to date” is not a maintenance plan. Critical procedures can have review dates or checks tied to deployments. Other pages can be reviewed when an owner changes, a dependency changes, or readers report an outdated instruction.</p>
+      <p>The goal is not a complete record of everything. It is a trustworthy map to the information people repeatedly need.</p>
     </BlogDetail>
   )
 }

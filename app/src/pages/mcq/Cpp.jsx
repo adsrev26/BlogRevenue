@@ -7,7 +7,7 @@ export default function Cpp() {
   return (
     <McqSubjectPage
       subject="C++"
-      description="Practice C++ MCQs covering language fundamentals, object-oriented programming, and inheritance."
+      description="Practise C++ fundamentals, object-oriented programming, inheritance, and core language behavior with scored multiple-choice questions."
       datasets={[inheritance, oops]}
     />
   )

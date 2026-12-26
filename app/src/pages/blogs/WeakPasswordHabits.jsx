@@ -6,18 +6,20 @@ const post = posts.find((item) => item.slug === 'weak-password-habits')
 export default function WeakPasswordHabits() {
   return (
     <BlogDetail post={post}>
-      <p>For many years, the password advice we heard was to make a single memorable phrase and keep changing it. The problem is that human memory does not scale well across dozens of services. When people can remember only a few passwords, they reuse them; when a password policy demands frequent changes, they add predictable sequences or rotate back to an old favorite. A breach on one small forum can therefore become the first link in a much larger chain.</p>
-      <p>Credential stuffing tools can try reused username-and-password pairs across popular services with remarkable efficiency. The attack is not always sophisticated, and that is precisely why it remains effective. It exploits convenience rather than breaking strong cryptography.</p>
-      <h2>The cost is wider than one account</h2>
-      <p>Reuse has a multiplier effect. A compromised social account may reveal answers that help with a separate recovery flow. A leaked work password may expose internal systems if identity protections are weak. An email inbox can become a route to password resets for every connected service. Even if the original account has little value, the inbox or identity behind it often has enormous reach.</p>
-      <p>For individuals, the safest shift is to stop asking memory to do the job of an entire security system.</p>
-      <h2>Make safer habits practical</h2>
-      <p>A password manager creates unique, long random passwords and fills them without requiring memorization. It can also warn about reused or exposed credentials and help distinguish legitimate login pages from convincing copies. The initial setup takes effort, but the ongoing experience is usually simpler than remembering variants.</p>
-      <p>Enable multi-factor authentication for important accounts, especially email and financial services. Where available, prefer passkeys or phishing-resistant authentication. Text-message codes are often better than no second factor, but they are not equally resistant to account-recovery tricks and SIM-related attacks. The right control depends on the threat and the service.</p>
-      <h2>Build a good recovery plan</h2>
-      <p>Store recovery codes somewhere secure, use a recovery email that you control, and keep account contact details current. Review authorized devices and active sessions periodically. After a suspected compromise, preserve useful evidence, change credentials from a trusted device, revoke sessions, and notify affected services rather than resetting everything and hoping the problem disappears.</p>
-      <h2>A small routine that scales</h2>
-      <p>Check for exposed passwords, update reused or weak credentials, enable stronger second factors, and review account recovery settings. Repeat periodically or after a major breach notification. A password routine is successful when it is easier to follow than the old habit: unique passwords, less memorization, and clear recovery paths.</p>
+      <p>A reused password is not just a repeated piece of text. It is a bridge between accounts. If the same sign-in works at an old forum and a newer email service, an attacker or malicious download that obtains it from one place may try it at the other. This is called credential stuffing, and it works even when there is no weakness in the service’s encryption.</p>
+      <p>The habit is understandable. People have many accounts and limited memory. A safer system needs to remove memory from the equation rather than demand more of it.</p>
+      <h2>Start with the accounts that reopen other accounts</h2>
+      <p>Email is often the first priority because password-reset messages pass through it. Banking, work, cloud storage, and social accounts may follow. On each important account, use a unique password and a second sign-in method where the service offers one.</p>
+      <p>Modern password managers can generate and store long, unrelated passwords. Choose a strong account password for the manager, enable its own available protections, and keep recovery information somewhere you can reach if a phone or computer is lost.</p>
+      <h2>Multi-factor authentication is not one single feature</h2>
+      <p>A prompt in an authenticator app or a hardware security key is generally stronger than relying only on a text message. That does not mean every option has the same trade-offs. Availability, account recovery, and the way a service verifies the second factor matter.</p>
+      <p>A text-message code may still be useful, especially where stronger options are unavailable. Avoid approving unexpected prompts, and do not share a code merely because a caller or message says an account is in trouble.</p>
+      <h2>When an account is exposed</h2>
+      <p>Begin from a clean device if possible. Change the affected password, sign out unfamiliar sessions, and update the password on any other account that used it. Check recovery addresses and phone numbers, review forwarding rules in email, and follow the service’s account-recovery guidance.</p>
+      <p>NIST’s current digital identity guidance recommends risk-based authentication and emphasizes usability and resistance to attacks rather than periodic password changes by themselves. Password policies should be written with real user behavior in mind.</p>
+      <h2>A routine people can maintain</h2>
+      <p>Use the password manager to find reused or old credentials, review the highest-value accounts first, and add a stronger second factor. Then leave the routine alone until a breach notice, account warning, or planned security review gives a reason to return. Good security is less about constant churn and more about removing avoidable reuse and keeping recovery paths accurate.</p>
+      <p>Sources: <a href="https://pages.nist.gov/800-63-4/sp800-63b.html">NIST SP 800-63B</a>; <a href="https://pages.nist.gov/800-63-4/sp800-63b/reviewer-guide.html">NIST SP 800-63B reviewer guide</a>.</p>
     </BlogDetail>
   )
 }
