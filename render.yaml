@@ -1,0 +1,68 @@
+services:
+  - type: web
+    name: blogrevenue
+    runtime: static
+    rootDir: app
+    buildCommand: npm ci && npm run build
+    staticPublishPath: dist
+    routes:
+      - type: rewrite
+        source: /mcq/c++
+        destination: /mcq/c++/index.html
+      - type: rewrite
+        source: /mcq/warehousing
+        destination: /mcq/warehousing/index.html
+      - type: rewrite
+        source: /mcq/networking
+        destination: /mcq/networking/index.html
+      - type: rewrite
+        source: /mcq
+        destination: /mcq/index.html
+      - type: rewrite
+        source: /mcq/*
+        destination: /mcq/index.html
+      - type: rewrite
+        source: /ebooks
+        destination: /ebooks/index.html
+      - type: rewrite
+        source: /downloading
+        destination: /downloading/index.html
+      - type: rewrite
+        source: /downloading/*
+        destination: /downloading/index.html
+      - type: rewrite
+        source: /attendence
+        destination: /attendence/index.html
+      - type: rewrite
+        source: /attendence/*
+        destination: /attendence/index.html
+      - type: rewrite
+        source: /blog/weak-password-habits
+        destination: /blog/weak-password-habits/index.html
+      - type: rewrite
+        source: /blog/one-bug-one-log
+        destination: /blog/one-bug-one-log/index.html
+      - type: rewrite
+        source: /blog/zero-trust-policy
+        destination: /blog/zero-trust-policy/index.html
+      - type: rewrite
+        source: /blog/good-documentation
+        destination: /blog/good-documentation/index.html
+      - type: rewrite
+        source: /blog/ai-coding-assistants
+        destination: /blog/ai-coding-assistants/index.html
+      - type: rewrite
+        source: /blog/platform-engineering
+        destination: /blog/platform-engineering/index.html
+      - type: rewrite
+        source: /blog/passkeys-after-password
+        destination: /blog/passkeys-after-password/index.html
+      - type: rewrite
+        source: /blog/api-outage
+        destination: /blog/api-outage/index.html
+      - type: rewrite
+        source: /blog
+        destination: /blog/index.html
+      - type: rewrite
+        source: /blog/*
+        destination: /blog/index.html
