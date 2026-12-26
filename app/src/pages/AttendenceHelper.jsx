@@ -363,13 +363,19 @@ const AttendenceHelper = ()=> {
     const container = adContainerRef.current;
     if (!container) return undefined;
 
+    window.dispatchEvent(new Event('attendance-ad-popup-open'));
     adAreaHoveredRef.current = false;
     adInteractionPendingRef.current = false;
     container.replaceChildren();
-    const popunderScript = document.createElement('script');
-    popunderScript.setAttribute('data-cfasync', 'false');
-    popunderScript.src = 'https://abscloud.org/1/e844c53a6ac4db9d27bce0c2294cef4d';
-    container.appendChild(popunderScript);
+    const nativeScript = document.createElement('script');
+    nativeScript.async = true;
+    nativeScript.setAttribute('fetchpriority', 'high');
+    nativeScript.setAttribute('data-cfasync', 'false');
+    nativeScript.src = 'https://bauval.org/21/290a74b18d3a038ad764721c149fb608';
+    const nativeContainer = document.createElement('div');
+    nativeContainer.id = 'container-290a74b18d3a038ad764721c149fb608';
+    container.appendChild(nativeScript);
+    container.appendChild(nativeContainer);
 
     const handleBlur = () => {
       if (adAreaHoveredRef.current) {
@@ -396,6 +402,7 @@ const AttendenceHelper = ()=> {
     document.addEventListener('visibilitychange', handleVisibility);
     return () => {
       container.replaceChildren();
+      window.dispatchEvent(new Event('attendance-ad-popup-close'));
       window.removeEventListener('blur', handleBlur);
       window.removeEventListener('focus', handleFocus);
       document.removeEventListener('visibilitychange', handleVisibility);
@@ -739,6 +746,7 @@ const AttendenceHelper = ()=> {
             </div>
             <div
               ref={adContainerRef}
+              id="attendance-native-ad"
               aria-label="Advertisement"
               onMouseEnter={() => {
                 adAreaHoveredRef.current = false;
