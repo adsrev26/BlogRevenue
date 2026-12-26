@@ -798,7 +798,7 @@ const AttendenceHelper = ()=> {
               }}
               className="mx-auto mt-4 flex h-[250px] w-[300px] max-w-full cursor-pointer items-center justify-center overflow-hidden rounded-lg border border-dashed border-zinc-600 bg-white"
             />
-            <div className="attendance-ad-instruction mt-4 text-left">
+            <div className="attendance-ad-instruction mt-4 text-center">
               <p>Click on the ad to start counter</p>
               <p>If counter does not start, wait 30 seconds.</p>
             </div>
