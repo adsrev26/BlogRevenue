@@ -1,5 +1,7 @@
 import React from 'react'
 import { BrowserRouter, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom'
+import AdsComponent from './components/AdsComponent'
+import NativeMobileBanner from './components/NativeMobileBanner'
 
 const HomePage = React.lazy(() => import('./pages/HomePage'))
 const McqHome = React.lazy(() => import('./pages/McqHome'))
@@ -65,73 +67,43 @@ export function SiteHeader({ dark = false }) {
   )
 }
 
-function ResponsiveAdLayout({ children }) {
+function AppContent() {
   const { pathname } = useLocation()
-  const layoutRef = React.useRef(null)
-  const contentRef = React.useRef(null)
-  const topAdRef = React.useRef(null)
-  const bottomAdRef = React.useRef(null)
-  const showAds = ['/mcq', '/ebooks', '/downloading', '/blog', '/attendence'].some(
-    (prefix) => pathname === prefix || pathname.startsWith(`${prefix}/`),
-  )
-
-  React.useEffect(() => {
-    if (!showAds) return
-    const mobileMedia = window.matchMedia('(max-width: 767px)')
-    let observer
-
-    const positionMobileAds = () => {
-      if (!layoutRef.current || !contentRef.current || !topAdRef.current || !bottomAdRef.current) return
-
-      if (!mobileMedia.matches) {
-        layoutRef.current.insertBefore(topAdRef.current, contentRef.current)
-        if (layoutRef.current.lastElementChild !== bottomAdRef.current) {
-          layoutRef.current.appendChild(bottomAdRef.current)
-        }
-        return
-      }
-
-      const content = contentRef.current
-      const header = content.querySelector(
-        '.site-header, .hero-panel, .quiz-header, .inner-hero, .blog-hero, .blog-detail header',
-      )
-      if (header && header.nextElementSibling !== topAdRef.current) {
-        header.insertAdjacentElement('afterend', topAdRef.current)
-      } else if (!header && layoutRef.current.firstElementChild !== topAdRef.current) {
-        layoutRef.current.insertBefore(topAdRef.current, content)
-      }
-
-      if (content.lastElementChild !== bottomAdRef.current) {
-        content.appendChild(bottomAdRef.current)
-      }
-    }
-
-    positionMobileAds()
-    observer = new MutationObserver(positionMobileAds)
-    observer.observe(contentRef.current, { childList: true, subtree: true })
-    mobileMedia.addEventListener('change', positionMobileAds)
-
-    return () => {
-      observer?.disconnect()
-      mobileMedia.removeEventListener('change', positionMobileAds)
-    }
-  }, [pathname, showAds])
-
-  if (!showAds) return children
+  const showNativeMobileFooter =
+    pathname === '/mcq' ||
+    pathname.startsWith('/mcq/') ||
+    pathname === '/attendence' ||
+    pathname.startsWith('/attendence/') ||
+    pathname === '/blog' ||
+    pathname.startsWith('/blog/')
 
   return (
-    <div ref={layoutRef} className="responsive-ad-layout">
-      <aside ref={topAdRef} className="mobile-ad mobile-ad-top" aria-label="Advertisement">
-        <div className="ad-slot ad-slot-horizontal">Advertisement</div>
-      </aside>
-      <div ref={contentRef} className="responsive-ad-content">{children}</div>
-      <aside className="desktop-ad-rail" aria-label="Advertisements">
-        <div className="ad-slot ad-slot-vertical">Advertisement</div>
-        <div className="ad-slot ad-slot-vertical">Advertisement</div>
-      </aside>
-      <aside ref={bottomAdRef} className="mobile-ad mobile-ad-bottom" aria-label="Advertisement">
-        <div className="ad-slot ad-slot-horizontal">Advertisement</div>
-      </aside>
+    <div className="app-shell">
+      <AdsComponent placement="header" />
+      <React.Suspense fallback={null}>
+        <Routes>
+          <Route path="/" element={<HomePage />} />
+          <Route path="/mcq" element={<McqHome />} />
+          <Route path="/mcq/c++" element={<Cpp />} />
+          <Route path="/mcq/warehousing" element={<Warehousing />} />
+          <Route path="/mcq/networking" element={<Networking />} />
+          <Route path="/ebooks" element={<EbooksPage />} />
+          <Route path="/downloading" element={<Downloading />} />
+          <Route path="/downloading/*" element={<Downloading />} />
+          <Route path="/attendence/*" element={<AttendenceHelper />} />
+          <Route path="/blog" element={<BlogPage />} />
+          <Route path="/blog/weak-password-habits" element={<WeakPasswordHabits />} />
+          <Route path="/blog/one-bug-one-log" element={<OneBugOneLog />} />
+          <Route path="/blog/zero-trust-policy" element={<ZeroTrustPolicy />} />
+          <Route path="/blog/good-documentation" element={<GoodDocumentation />} />
+          <Route path="/blog/ai-coding-assistants" element={<AiCodingAssistants />} />
+          <Route path="/blog/platform-engineering" element={<PlatformEngineering />} />
+          <Route path="/blog/passkeys-after-password" element={<PasskeysAfterPassword />} />
+          <Route path="/blog/api-outage" element={<ApiOutage />} />
+          <Route path="*" element={<Navigate to="/" replace />} />
+        </Routes>
+      </React.Suspense>
+      {showNativeMobileFooter && <NativeMobileBanner />}
     </div>
   )
 }
@@ -139,31 +111,7 @@ function ResponsiveAdLayout({ children }) {
 export default function App() {
   return (
     <BrowserRouter>
-      <React.Suspense fallback={null}>
-        <ResponsiveAdLayout>
-          <Routes>
-            <Route path="/" element={<HomePage />} />
-            <Route path="/mcq" element={<McqHome />} />
-            <Route path="/mcq/c++" element={<Cpp />} />
-            <Route path="/mcq/warehousing" element={<Warehousing />} />
-            <Route path="/mcq/networking" element={<Networking />} />
-            <Route path="/ebooks" element={<EbooksPage />} />
-            <Route path="/downloading" element={<Downloading />} />
-            <Route path="/downloading/*" element={<Downloading />} />
-            <Route path="/attendence/*" element={<AttendenceHelper />} />
-            <Route path="/blog" element={<BlogPage />} />
-            <Route path="/blog/weak-password-habits" element={<WeakPasswordHabits />} />
-            <Route path="/blog/one-bug-one-log" element={<OneBugOneLog />} />
-            <Route path="/blog/zero-trust-policy" element={<ZeroTrustPolicy />} />
-            <Route path="/blog/good-documentation" element={<GoodDocumentation />} />
-            <Route path="/blog/ai-coding-assistants" element={<AiCodingAssistants />} />
-            <Route path="/blog/platform-engineering" element={<PlatformEngineering />} />
-            <Route path="/blog/passkeys-after-password" element={<PasskeysAfterPassword />} />
-            <Route path="/blog/api-outage" element={<ApiOutage />} />
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </ResponsiveAdLayout>
-      </React.Suspense>
+      <AppContent />
     </BrowserRouter>
   )
 }

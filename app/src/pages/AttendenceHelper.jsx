@@ -1,10 +1,8 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Navigate, Route, Routes, useNavigate, useParams } from 'react-router-dom';
-import VerticleAds from '../components/ui/VerticleAds'
 
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000';
-const AD_DURATION_SEC = 15;
 const ATTENDANCE_STORAGE_KEY = 'upwardskills-attendance';
 
 function readAttendanceSession() {
@@ -22,7 +20,7 @@ function readAttendanceSession() {
 
 function Shell({ children }) {
   return (
-    <div className="min-h-screen bg-zinc-950 text-zinc-100 flex flex-col">
+    <div className="attendance-shell min-h-screen bg-zinc-950 text-zinc-100 flex flex-col">
       <main className="flex-1 p-4 sm:p-6 lg:p-10 flex flex-col items-center">{children}</main>
     </div>
   );
@@ -314,31 +312,6 @@ const AttendenceHelper = ()=> {
   const [lastSyncedAt, setLastSyncedAt] = useState(null);
   const [popup, setPopup] = useState(null);
   const [unitProgress, setUnitProgress] = useState({});
-  const [closeConfirm, setCloseConfirm] = useState(false);
-
-  const [adModal, setAdModal] = useState({
-    open: false,
-    course: null,
-    adIndex: 1,
-    secondsLeft: AD_DURATION_SEC,
-    unitIndex: null,
-    renderPayload: null,
-  });
-
-  const requestCloseAd = () => setCloseConfirm(true);
-
-  const confirmCloseAd = () => {
-    const courseCode = adModal.course?.Coursecode;
-    const unitIndex = adModal.unitIndex;
-
-    if (courseCode) {
-      if (unitIndex !== null) setUnitPatch(courseCode, unitIndex, 0);
-      setCoursePatch(courseCode, { status: 'idle', progress: 0, message: '' });
-    }
-    setAdModal({ open: false, course: null, adIndex: 1, secondsLeft: 0, unitIndex: null, renderPayload: null });
-    setCloseConfirm(false);
-  };
-
   const recheckTimerRef = useRef(null);
   const countdownRef = useRef(null);
 
@@ -371,7 +344,13 @@ const AttendenceHelper = ()=> {
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok || data.success === false) {
-        setError(data.message || data.error || `Failed to load courses (${res.status})`);
+        const message = String(data.message || data.error || '').toLowerCase();
+        const unsupported = /unsupported|not supported|lms not available|lms unavailable|platform/.test(message);
+        const alertMessage = unsupported
+          ? 'LMS not supported.'
+          : 'Invalid credentials.';
+        setError(alertMessage);
+        window.alert(alertMessage);
         return false;
       }
       setCourses(Array.isArray(data.courses) ? data.courses : []);
@@ -382,8 +361,10 @@ const AttendenceHelper = ()=> {
       }));
       setLastSyncedAt(new Date().toLocaleTimeString());
       return true;
-    } catch (err) {
-      setError(err?.message || `Cannot reach ${API_BASE}`);
+    } catch {
+      const alertMessage = 'LMS not supported or server unavailable.';
+      setError(alertMessage);
+      window.alert(alertMessage);
       return false;
     } finally {
       setLoadingCourses(false);
@@ -445,17 +426,6 @@ const AttendenceHelper = ()=> {
     };
   }, []);
 
-  useEffect(() => {
-    if (!adModal.open) return;
-    const id = setInterval(() => {
-      setAdModal((prev) => ({
-        ...prev,
-        secondsLeft: prev.secondsLeft > 1 ? prev.secondsLeft - 1 : 0,
-      }));
-    }, 1000);
-    return () => clearInterval(id);
-  }, [adModal.open, adModal.adIndex]);
-
   const handleContinue = async (e) => {
     e.preventDefault();
     if (!userId.trim() || !password) {
@@ -505,20 +475,16 @@ const AttendenceHelper = ()=> {
     };
     if (unitIndex !== null) setUnitPatch(course.Coursecode, unitIndex, 10);
     setCoursePatch(course.Coursecode, {
-      status: 'ads',
-      progress: 10,
-      message: 'Watching video ad (1/1)...',
+      status: 'verifying',
+      progress: 40,
+      message: 'Rendering video...',
     });
-    setAdModal({ open: true, course, adIndex: 1, secondsLeft: AD_DURATION_SEC, unitIndex, renderPayload });
+    handleCourseContinue(course, unitIndex, renderPayload);
   };
 
-  const handleAdContinue = async () => {
-    const { course, secondsLeft, unitIndex, renderPayload } = adModal;
-    if (secondsLeft > 0 || !course) return;
+  const handleCourseContinue = async (course, unitIndex, renderPayload) => {
+    if (!course) return;
     const code = course.Coursecode;
-
-    setAdModal({ open: false, course: null, adIndex: 1, secondsLeft: 0, unitIndex: null, renderPayload: null });
-    setCoursePatch(code, { status: 'verifying', progress: 40, message: 'Rendering video...' });
 
     try {
       const refreshRes = await fetch(`${API_BASE}/refresh-token`, {
@@ -608,79 +574,6 @@ const AttendenceHelper = ()=> {
             >
               OK
             </button>
-          </div>
-        </div>
-      )}
-
-      {adModal.open && (
-        <div className="fixed inset-0 z-40 flex items-center justify-center bg-black/80 p-4">
-          <div className="w-full max-w-lg rounded-2xl border border-zinc-800 bg-zinc-900 p-6 space-y-4">
-            <div className="flex items-center justify-between gap-3">
-              <span className="text-xs font-semibold uppercase text-indigo-400">
-                Video Ad 1 of 1 — {adModal.course?.Coursecode}
-              </span>
-              <div className="flex items-center gap-2">
-                <span className="rounded-full bg-zinc-800 px-3 py-1 text-xs font-mono">
-                  {adModal.secondsLeft > 0 ? `${adModal.secondsLeft}s` : 'Ready'}
-                </span>
-                <button
-                  type="button"
-                  onClick={requestCloseAd}
-                  className="flex h-8 w-8 items-center justify-center rounded-full border border-zinc-700 text-xl leading-none text-zinc-300 hover:border-zinc-500 hover:bg-zinc-800 hover:text-white"
-                  aria-label="Close advertisement"
-                >
-                  ×
-                </button>
-              </div>
-            </div>
-            <div className="flex h-48 items-center justify-center rounded-xl border border-dashed border-zinc-700 bg-zinc-950 text-sm text-zinc-400">
-              Video Ad Slot #1
-            </div>
-            <button
-              disabled={adModal.secondsLeft > 0}
-              onClick={handleAdContinue}
-              className="w-full rounded-lg bg-indigo-500 py-3 text-sm font-semibold text-white hover:bg-indigo-400 disabled:bg-zinc-800 disabled:text-zinc-500"
-            >
-              {adModal.secondsLeft > 0
-                ? `Wait ${adModal.secondsLeft}s...`
-                : 'AUTO COMPLETE'}
-            </button>
-          </div>
-        </div>
-      )}
-
-      {closeConfirm && (
-        <div className="fixed inset-0 z-[60] flex items-center justify-center bg-black/85 p-4">
-          <div
-            className="w-full max-w-sm rounded-2xl border border-amber-500/40 bg-zinc-900 p-6 text-center shadow-2xl"
-            role="alertdialog"
-            aria-modal="true"
-            aria-labelledby="close-ad-title"
-            aria-describedby="close-ad-description"
-          >
-            <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-amber-500/15 text-2xl text-amber-400">
-              !
-            </div>
-            <h3 id="close-ad-title" className="text-lg font-bold text-white">Close advertisement?</h3>
-            <p id="close-ad-description" className="mt-2 text-sm leading-6 text-zinc-300">
-              If you close now, you will lose this reward and the unit completion will not be processed.
-            </p>
-            <div className="mt-5 grid grid-cols-2 gap-3">
-              <button
-                type="button"
-                onClick={() => setCloseConfirm(false)}
-                className="rounded-lg border border-zinc-700 px-4 py-2.5 text-sm font-semibold text-zinc-200 hover:bg-zinc-800"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                onClick={confirmCloseAd}
-                className="rounded-lg bg-rose-500 px-4 py-2.5 text-sm font-semibold text-white hover:bg-rose-400"
-              >
-                OK
-              </button>
-            </div>
           </div>
         </div>
       )}

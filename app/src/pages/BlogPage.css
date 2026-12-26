@@ -1,12 +1,12 @@
 .blog-page {
-  --bg-page: #0a0a0c;
-  --bg-surface: #121216;
-  --bg-surface-hover: #18181e;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-hover: rgba(255, 255, 255, 0.2);
-  --text-primary: #f4f4f6;
-  --text-secondary: #a1a1aa;
-  --text-muted: #71717a;
+  --bg-page: #f8fafc;
+  --bg-surface: #ffffff;
+  --bg-surface-hover: #f1f5f9;
+  --border-subtle: #e2e8f0;
+  --border-hover: #cbd5e1;
+  --text-primary: #172033;
+  --text-secondary: #64748b;
+  --text-muted: #94a3b8;
   --accent-default: #3b82f6;
 
   min-height: 100vh;
@@ -17,7 +17,7 @@
 
 .blog-page .site-header,
 .blog-detail-page .site-header {
-  color: #f4f4f6 !important;
+  color: #172033 !important;
 }
 
 .blog-container {
@@ -58,7 +58,7 @@
   line-height: 1.08;
   letter-spacing: -0.03em;
   margin: 0 0 1rem;
-  background: linear-gradient(135deg, #ffffff 0%, #a1a1aa 100%);
+  background: linear-gradient(135deg, #172033 0%, #64748b 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
 }

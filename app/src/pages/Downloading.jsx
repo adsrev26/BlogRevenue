@@ -2,9 +2,10 @@ import React from 'react'
 import { Link, useLocation, useSearchParams } from 'react-router-dom'
 import { SiteHeader } from '../App'
 import { books } from './EbooksPage'
+import NativeMobileBanner from '../components/NativeMobileBanner'
 import './Downloading.css'
 
-const DOWNLOAD_SECONDS = 5
+const DOWNLOAD_SECONDS = 30
 
 function fileNameFromUrl(title, url) {
   const cleanTitle = title.replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase()
@@ -149,6 +150,9 @@ export default function Downloading() {
           </button>
         </section>
       </main>
+      <footer className="downloading-mobile-ad-footer">
+        <NativeMobileBanner />
+      </footer>
     </div>
   )
 }

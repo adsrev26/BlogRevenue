@@ -82,7 +82,7 @@ export default function HomePage() {
   }, [])
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-zinc-950 text-zinc-100 selection:bg-indigo-500/30 selection:text-indigo-200">
+    <div className="home-page-light min-h-screen overflow-x-clip bg-zinc-950 text-zinc-100 selection:bg-indigo-500/30 selection:text-indigo-200">
       <SiteHeader dark />
 
       <main className="mx-auto max-w-6xl px-6 lg:px-8">
