@@ -1,5 +1,5 @@
 import React from 'react'
-import { Link } from 'react-router-dom'
+import { useNavigate } from 'react-router-dom'
 import { SiteHeader } from '../App'
 
 export const books = [
@@ -15,6 +15,8 @@ export const books = [
 ]
 
 export default function EbooksPage() {
+  const navigate = useNavigate()
+
   React.useEffect(() => {
     document.title = 'Programming & Tech E-books Library'
     const meta = document.querySelector('meta[name="description"]') || document.head.appendChild(document.createElement('meta'))
@@ -32,11 +34,13 @@ export default function EbooksPage() {
         </section>
         <section className="book-grid" aria-label="E-books">
           {books.map((book) => (
-            <Link
-                  to={`/downloading?book=${encodeURIComponent(book.title)}`}
-                  state={{ book }}
+            <button
+              type="button"
+              className="book-card-trigger"
+              onClick={() => navigate(`/downloading?book=${encodeURIComponent(book.title)}`, { state: { book } })}
+              key={book.title}
             >
-            <article className="book-card" key={book.title}>
+            <article className="book-card">
               <div className="book-cover" style={{ '--book-accent': book.accent }}>
                 <div className="book-placeholder">BOOK IMAGE</div>
                 <span>{book.category}</span>
@@ -49,7 +53,7 @@ export default function EbooksPage() {
                   </span>   
               </div>
             </article>
-            </Link>
+            </button>
           ))}
         </section>
       </main>

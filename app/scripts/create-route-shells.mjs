@@ -39,10 +39,17 @@ for (const [route, title, description] of routes) {
   shell = shell.replace(/<meta property="og:url"[^>]*>/, '')
   shell = shell.replace('</head>', `    <meta property="og:url" content="${canonical}" />\n  </head>`)
 
-  const canonicalTag = `<link rel="canonical" href="${canonical}" />`
-  shell = shell.includes('rel="canonical"')
-    ? shell.replace(/<link rel="canonical" href="[^"]*" \/>/, canonicalTag)
-    : shell.replace('</head>', `    ${canonicalTag}\n  </head>`)
+  if (route === '/downloading') {
+    shell = shell.replace(/<meta name="robots" content="[^"]*" \/>/, '<meta name="robots" content="noindex, nofollow" />')
+    shell = shell.replace(/<link rel="canonical"[^>]*>/, '')
+  }
+
+  if (route !== '/downloading') {
+    const canonicalTag = `<link rel="canonical" href="${canonical}" />`
+    shell = shell.includes('rel="canonical"')
+      ? shell.replace(/<link rel="canonical" href="[^"]*" \/>/, canonicalTag)
+      : shell.replace('</head>', `    ${canonicalTag}\n  </head>`)
+  }
 
   const relativeDir = route === '/' ? '' : route.replace(/^\/+/, '')
   const outputDir = join(distDir, relativeDir)

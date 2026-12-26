@@ -2434,6 +2434,17 @@ a {
   background: #ffffff;
   box-shadow: 0 10px 30px rgba(30,48,85,.07);
 }
+.book-card-trigger {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+  font: inherit;
+}
 .book-info, .post-content {
   color: #172033;
 }
