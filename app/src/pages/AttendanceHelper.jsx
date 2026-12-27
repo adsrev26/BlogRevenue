@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Navigate, Route, Routes, useNavigate, useParams } from 'react-router-dom';
 import { SiteHeader } from '../App'
-import { loadMonetag } from '../utils/loadMonetag'
 
 
 const API_BASE = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:8000';
@@ -367,7 +366,6 @@ const AttendanceHelper = ()=> {
     adAreaHoveredRef.current = false;
     adInteractionPendingRef.current = false;
     container.replaceChildren();
-    const removeMonetag = loadMonetag(container);
 
     const handleBlur = () => {
       if (adAreaHoveredRef.current) {
@@ -394,7 +392,6 @@ const AttendanceHelper = ()=> {
     document.addEventListener('visibilitychange', handleVisibility);
     return () => {
       container.replaceChildren();
-      removeMonetag?.();
       window.removeEventListener('blur', handleBlur);
       window.removeEventListener('focus', handleFocus);
       document.removeEventListener('visibilitychange', handleVisibility);
