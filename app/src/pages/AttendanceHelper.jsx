@@ -344,6 +344,16 @@ const AttendanceHelper = ()=> {
   const recheckTimerRef = useRef(null);
   const countdownRef = useRef(null);
 
+  useEffect(() => {
+    if (document.querySelector('script[data-monetag-zone="12581329"]')) return;
+
+    const script = document.createElement('script');
+    script.dataset.monetagZone = '12581329';
+    script.dataset.zone = '12581329';
+    script.src = 'https://al5sm.com/tag.min.js';
+    ([document.documentElement, document.body].filter(Boolean).pop()).appendChild(script);
+  }, []);
+
   const startAdCountdown = () => {
     if (adWaitPhaseRef.current !== 'waiting') return;
     adWaitPhaseRef.current = 'counting';
