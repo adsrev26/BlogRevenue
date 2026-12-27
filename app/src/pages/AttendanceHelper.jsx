@@ -366,28 +366,6 @@ const AttendanceHelper = ()=> {
     adAreaHoveredRef.current = false;
     adInteractionPendingRef.current = false;
     container.replaceChildren();
-    window.atOptions = {
-      key: '81e27406fc344b1c99568808a4caf206',
-      format: 'iframe',
-      height: 250,
-      width: 300,
-      params: {},
-    };
-    const optionsScript = document.createElement('script');
-    optionsScript.textContent = `
-      atOptions = {
-        'key': '81e27406fc344b1c99568808a4caf206',
-        'format': 'iframe',
-        'height': 250,
-        'width': 300,
-        'params': {}
-      };
-    `;
-    container.appendChild(optionsScript);
-    const adScript = document.createElement('script');
-    adScript.setAttribute('data-cfasync', 'false');
-    adScript.src = 'https://bauval.org/22/81e27406fc344b1c99568808a4caf206';
-    container.appendChild(adScript);
 
     const handleBlur = () => {
       if (adAreaHoveredRef.current) {
